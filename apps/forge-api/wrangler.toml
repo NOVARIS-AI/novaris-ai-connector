@@ -1,0 +1,12 @@
+name = "novaris-forge-api"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "novaris-forge"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+ALLOWED_ORIGINS = "https://REPLACE-WITH-YOUR-FORGE-DOMAIN"
+DEBUG_ERRORS = "false"
