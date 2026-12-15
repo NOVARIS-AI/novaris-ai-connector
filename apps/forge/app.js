@@ -54,8 +54,8 @@ function renderModelDepartment(){
  const host=$("#model-provider-grid"),summary=$("#model-summary");
  if(!directory||!host){host.innerHTML="<p>Model directory is temporarily unavailable.</p>";return}
  const all=directory.providers||[];
- const total=all.reduce((n,p)=>n+p.count,0);
- summary.innerHTML='<div><b>'+total.toLocaleString()+'</b><span>catalogued free-model listings</span></div><div><b>'+all.length+'</b><span>named provider entries</span></div><div><b>'+directory.snapshot+'</b><span>source snapshot date</span></div>';
+ const total=directory.reportedProviderListings||all.reduce((n,p)=>n+(p.modelsListed||0),0);
+ summary.innerHTML='<div><b>'+total.toLocaleString()+'</b><span>provider-model listings</span></div><div><b>'+all.length+'</b><span>providers tracked</span></div><div><b>'+directory.reportedModels+'</b><span>unique free / trial models</span></div><div><b>'+directory.verifiedModels+'</b><span>reported live-API verified</span></div>';
  const q=search.value.trim().toLowerCase();
  const providers=all.filter(p=>(modelFilter==="all"||p.access===modelFilter)&&(!q||(p.name+" "+p.models.map(m=>m[0]).join(" ")).toLowerCase().includes(q)));
  const rank={free:0,plus:1,pro:2},label={free:"FREE PLAN",plus:"PLUS PLAN",pro:"PRO PLAN"};
