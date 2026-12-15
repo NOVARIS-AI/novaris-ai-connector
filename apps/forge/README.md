@@ -1,6 +1,6 @@
 # NOVARIS FORGE
 
-A static, responsive developer-resource platform interface. The customer-facing product name is **NOVARIS FORGE**.
+A static, responsive developer-resource platform. The customer-facing product is **NOVARIS FORGE**.
 
 ## Run locally
 
@@ -23,22 +23,23 @@ Create a Render **Static Site** connected to `NOVARIS-AI/novaris-ai-connector`.
 
 Do not publish the repository root for the customer-facing site. Publishing the repository root exposes the repository's folder listing instead of opening the product. The app is plain HTML, CSS and JavaScript; no build step or environment variables are required.
 
-## Included in this first product build
+## Current product features
 
 - Branded NOVARIS FORGE workspace shell and responsive navigation
 - Discover, APIs, Developer tools, Design resources, Open source and Saved resources views
 - Search, access filters and sorting
-- Resource cards with photographic previews
-- Resource detail drawer with provider, access model, official website, documentation and API-key links
-- Copyable quick-start snippets
+- Brand-led resource cards with provider favicon and official domain
+- Full-page resource workspaces with overview, access/pricing facts, integration examples and official documentation links
+- Copyable quick-start snippets and provider access links
 - Local browser bookmarks using localStorage
-- Explicit third-party pricing, availability and licence caveats
+- Responsive desktop and mobile layouts
+- Third-party pricing, availability, quota and licence caveats
 
 ## Important product boundaries
 
-This first release is a working static directory, not a hosted API proxy, account system, subscription processor or API-key vault. Links lead to official providers. API credentials must not be entered into this static frontend. Pricing and quotas are provider-controlled and may change. The directory's access labels are indicative classifications, not guarantees of unlimited free use. Each upstream resource has its own licence and terms.
+This release is a curated directory and resource workspace, not a hosted API proxy, account system, subscription processor or API-key vault. Links lead to official providers. API credentials must not be entered into this static frontend. Pricing and quotas are provider-controlled and may change. Access labels are indicative classifications, not guarantees of unlimited free use. Each upstream resource has its own licence and terms.
 
-Photographic preview images are loaded from Unsplash image URLs at runtime. They are illustrative editorial imagery, not screenshots or endorsements of the listed products.
+Provider favicons are fetched from Google's public favicon service at runtime. They identify the linked provider and are not endorsements. Some provider documentation may restrict embedding, so documentation is opened at its official source rather than being presented as a potentially broken embedded frame.
 
 ## Source material
 
