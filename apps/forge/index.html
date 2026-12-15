@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c10">
+<meta name="description" content="NOVARIS FORGE — a curated workspace for APIs, developer tools, open-source software and design resources.">
+<title>NOVARIS FORGE — Developer Resource Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="./"><span class="brand-symbol"><i></i><i></i><i></i></span><span><b>NOVARIS</b><small>FORGE</small></span></a>
+<div class="workspace-label">WORKSPACE</div>
+<nav class="primary-nav" aria-label="Main navigation">
+<button class="nav-item active" data-view="discover"><span class="nav-icon">◈</span> Discover <kbd>⌘ 1</kbd></button>
+<button class="nav-item" data-view="apis"><span class="nav-icon">⌘</span> APIs</button>
+<button class="nav-item" data-view="tools"><span class="nav-icon">▦</span> Developer tools</button>
+<button class="nav-item" data-view="design"><span class="nav-icon">✳</span> Design resources</button>
+<button class="nav-item" data-view="opensource"><span class="nav-icon">⌘</span> Open source</button>
+</nav>
+<div class="sidebar-divider"></div>
+<div class="workspace-label">YOUR SPACE</div>
+<nav class="primary-nav">
+<button class="nav-item" data-view="saved"><span class="nav-icon">☆</span> Saved resources <span class="nav-count" id="saved-count">0</span></button>
+<button class="nav-item" data-view="collections"><span class="nav-icon">▤</span> Collections</button>
+</nav>
+<div class="sidebar-bottom">
+<div class="sidebar-promo"><div class="promo-orb">✦</div><b>Build something great.</b><p>A carefully curated toolkit for people who ship.</p><a href="#catalogue">Explore the catalogue ↗</a></div>
+<div class="profile-row"><div class="avatar">N</div><div><b>NOVARIS</b><small>Community workspace</small></div><span class="more">•••</span></div>
+</div>
+</aside>
+<main class="main-area">
+<header class="topbar">
+<button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+<div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumb">Discover</strong></div>
+<div class="top-actions"><span class="status"><i></i> Directory online</span><button class="icon-button" id="help-button" aria-label="About NOVARIS FORGE">?</button><div class="top-avatar">N</div></div>
+</header>
+<div class="content">
+<section class="welcome-row"><div><p class="eyebrow">THE DEVELOPER RESOURCE PLATFORM</p><h1 id="page-title">Find the right tools.<br><em>Make better things.</em></h1><p class="welcome-copy" id="page-description">A working directory of APIs, developer tools, open-source projects and design resources — selected for people who build.</p></div><div class="welcome-art"><div class="art-grid"></div><div class="art-window"><div class="window-bar"><i></i><i></i><i></i><span>forge.workspace</span></div><div class="art-code"><span>01</span> const <b>ideas</b> = <em>build</em>();<br><span>02</span> <b>ship</b>(ideas);<br><span>03</span> <strong>✓ ready</strong></div></div><div class="art-chip chip-one">API / 01</div><div class="art-chip chip-two">TOOLS / 24</div></div></section>
+<section class="search-section"><div class="global-search"><span class="search-symbol">⌕</span><input id="search" type="search" placeholder="Search APIs, tools, libraries, design assets…" autocomplete="off"><kbd>/</kbd><button id="search-clear" aria-label="Clear search">×</button></div><div class="search-hint">Try <button data-query="authentication">authentication</button>, <button data-query="icons">icons</button> or <button data-query="AI">AI</button></div></section>
+<section class="metrics" id="metrics"><div><strong>01</strong><span>Curated collections</span></div><div><strong>Real</strong><span>Official source links</span></div><div><strong>Open</strong><span>Licence-aware listings</span></div><div><strong>Free + paid</strong><span>Clear access labels</span></div></section>
+<section class="featured-section" id="featured-section"><div class="section-heading"><div><p class="eyebrow">EDITOR'S SELECTION</p><h2>Start with the essentials</h2></div><button class="text-button" data-view="discover">View all resources ↗</button></div>
+<div class="featured-grid">
+<article class="feature-card feature-main"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=85" alt="Server infrastructure racks"><div class="feature-shade"></div><div class="feature-content"><span class="tag tag-light">API DIRECTORY</span><h3>Infrastructure for<br>your next big idea.</h3><p>Explore reliable API providers, model endpoints and developer services.</p><button class="light-button" data-view="apis">Explore APIs <span>↗</span></button></div></article>
+<article class="feature-card feature-side"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=900&auto=format&fit=crop&q=85" alt="Graphic design workspace"><div class="feature-shade"></div><div class="feature-content"><span class="tag tag-light">DESIGN RESOURCES</span><h3>Good design<br>starts here.</h3><p>Fonts, icon systems and creative assets.</p><button class="light-button" data-view="design">Browse design <span>↗</span></button></div></article>
+</div></section>
+<section class="catalogue-section" id="catalogue"><div class="section-heading"><div><p class="eyebrow">THE DIRECTORY</p><h2 id="catalogue-title">Explore resources</h2><p class="section-subtitle" id="catalogue-subtitle">Useful products, with the details that matter.</p></div><div class="sort-wrap"><label for="sort">SORT BY</label><select id="sort"><option value="featured">Featured</option><option value="az">Name A–Z</option><option value="free">Free first</option></select></div></div>
+<div class="filter-row" id="filters"><button class="filter-pill selected" data-filter="all">All resources</button><button class="filter-pill" data-filter="free">Free access</button><button class="filter-pill" data-filter="freemium">Free tier</button><button class="filter-pill" data-filter="paid">Paid / usage-based</button></div>
+<div class="results-line"><span id="result-count">Loading resources…</span><span>Each listing links to its official source</span></div>
+<div class="resource-grid" id="resource-grid"></div>
+<div class="empty-state" id="empty-state" hidden><div>⌕</div><h3>No matching resources</h3><p>Try a different search or remove a filter.</p><button class="outline-button" id="reset-search">Clear filters</button></div>
+</section>
+<section class="trust-strip"><div class="trust-icon">✓</div><div><b>Built around real sources, not pretend integrations.</b><p>Every listing points to its official provider or project. Pricing, availability and licences can change — always confirm details with the source.</p></div><a href="https://github.com/NOVARIS-AI/novaris-ai-connector" target="_blank" rel="noopener">How we curate ↗</a></section>
+<footer><a class="footer-brand" href="./">NOVARIS FORGE</a><span>Independent resource directory · Third-party services retain their own terms.</span><a href="https://github.com/NOVARIS-AI/novaris-ai-connector" target="_blank" rel="noopener">Source & feedback ↗</a></footer>
+</div>
+</main>
+</div>
+<div class="detail-backdrop" id="detail-backdrop"></div><aside class="detail-panel" id="detail-panel" aria-label="Resource details" aria-hidden="true"><button class="detail-close" id="detail-close" aria-label="Close details">×</button><div id="detail-content"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="about-modal" id="about-modal" hidden><div class="about-backdrop" data-about-close></div><section><button class="detail-close" data-about-close>×</button><p class="eyebrow">ABOUT THE PLATFORM</p><h2>NOVARIS FORGE</h2><p>A curated resource platform for developers, makers and creative teams. Discover tools and services, compare access models, and go directly to official documentation.</p><p class="fine-print">NOVARIS FORGE is a directory, not the owner or operator of listed third-party services. External providers control their own accounts, pricing, quotas and terms.</p></section></div>
+<script src="./app.js" defer></script>
+</body></html>
