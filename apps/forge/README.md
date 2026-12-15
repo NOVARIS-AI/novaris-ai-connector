@@ -50,3 +50,19 @@ The repository's existing resource catalogues and icon explorer remain intact. T
 ## Customer-facing catalogue boundaries
 
 The app combines its core catalogue with `resources-extra.js`, a curated selection drawn from API, MCP and design-resource catalogues. Source repositories are internal curation inputs only: customer navigation, resource profiles and documentation links must never point to NOVARIS source repositories or expose repository folders, file listings or README pages. External links go to the original provider or official project documentation. NOVARIS FORGE is an independent directory; it does not operate third-party services, provide their credentials, or guarantee pricing, quotas, availability or licences. Entries marked **CHECK TERMS** deliberately avoid promising free access; customers must confirm current provider and asset terms.
+
+
+## Multi-key access hub (control-plane UI)
+
+The AI model department now has a separate **Multi-key hub** workspace. It is designed around one NOVARIS customer key being allowed to route across multiple provider credentials, with separate Free, Plus and Pro credential assignments, model eligibility, health checks and customer-key issuance.
+
+The browser UI calls these same-origin backend routes:
+
+- `GET /api/forge/key-hub/status` — authenticated status, credential metadata, health, model mappings, plan assignments, quotas, capability flags and issued-key count.
+- `POST /api/admin/key-hub/providers` — add one provider credential to the server-side vault. Requires an authenticated administrator; encrypt the secret at rest and never return it.
+- `PUT /api/admin/key-hub/assignments` — assign credential IDs to a plan. The server must validate provider/model permissions and commercial-use terms.
+- `POST /api/forge/customer-keys` — check current plan capacity and issue a NOVARIS customer key server-side. Return the raw customer key once only.
+
+Expected status shape: `{ adminAuthenticated, capabilities: { manageCredentials, manageAssignments, issueCustomerKeys }, credentials: [{ id, provider, label, health, enabled, models: [] }], plans: { free: { credentialIds: [], quotaLabel }, plus: { credentialIds: [], quotaLabel }, pro: { credentialIds: [], quotaLabel } }, issuedKeyCount }`.
+
+**Deployment boundary:** this repository currently contains a static frontend, not the key-vault/API-gateway backend. The new UI deliberately reports the backend as disconnected and disables secret submission, assignment writes and customer-key generation until those authenticated endpoints exist. No secrets or customer keys are saved in localStorage. Production implementation still requires encrypted credential storage, administrator authentication, customer authentication, quota accounting, provider health/quota checks, server-side plan enforcement, audit logs, and provider terms permitting the intended shared commercial access.
