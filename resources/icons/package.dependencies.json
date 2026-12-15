@@ -1,0 +1,15 @@
+{
+  "description": "Optional React icon libraries for the NOVARIS resource platform. Install only in the actual customer-facing frontend, not in the catalogue-only connector repository.",
+  "dependencies": {
+    "lucide-react": "latest",
+    "@heroicons/react": "latest",
+    "@tabler/icons-react": "latest",
+    "@phosphor-icons/react": "latest",
+    "iconoir-react": "latest",
+    "remixicon": "latest",
+    "feather-icons": "latest",
+    "bootstrap-icons": "latest",
+    "@radix-ui/react-icons": "latest"
+  },
+  "note": "Replace latest with exact versions and commit the lockfile when integrating into the selected frontend. Do not install all libraries blindly; use lazy loading or individual imports where supported."
+}
