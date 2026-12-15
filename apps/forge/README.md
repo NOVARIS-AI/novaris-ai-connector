@@ -44,3 +44,8 @@ Provider favicons are fetched from Google's public favicon service at runtime. T
 ## Source material
 
 The repository's existing resource catalogues and icon explorer remain intact. This application is added at `apps/forge/` as the customer-facing product shell.
+
+
+## Customer-facing catalogue boundaries
+
+The app combines its core catalogue with `resources-extra.js`, a curated selection drawn from API, MCP and design-resource catalogues. Source repositories are internal curation inputs only: customer navigation, resource profiles and documentation links must never point to NOVARIS source repositories or expose repository folders, file listings or README pages. External links go to the original provider or official project documentation. NOVARIS FORGE is an independent directory; it does not operate third-party services, provide their credentials, or guarantee pricing, quotas, availability or licences. Entries marked **CHECK TERMS** deliberately avoid promising free access; customers must confirm current provider and asset terms.
