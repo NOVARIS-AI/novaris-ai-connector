@@ -66,3 +66,24 @@ The browser UI calls these same-origin backend routes:
 Expected status shape: `{ adminAuthenticated, capabilities: { manageCredentials, manageAssignments, issueCustomerKeys }, credentials: [{ id, provider, label, health, enabled, models: [] }], plans: { free: { credentialIds: [], quotaLabel }, plus: { credentialIds: [], quotaLabel }, pro: { credentialIds: [], quotaLabel } }, issuedKeyCount }`.
 
 **Deployment boundary:** this repository currently contains a static frontend, not the key-vault/API-gateway backend. The new UI deliberately reports the backend as disconnected and disables secret submission, assignment writes and customer-key generation until those authenticated endpoints exist. No secrets or customer keys are saved in localStorage. Production implementation still requires encrypted credential storage, administrator authentication, customer authentication, quota accounting, provider health/quota checks, server-side plan enforcement, audit logs, and provider terms permitting the intended shared commercial access.
+
+
+## Multi-key API gateway backend
+
+A deployable Cloudflare Worker backend now lives in `apps/forge-api/`:
+
+- `src/index.js`: administrator sessions, encrypted provider credential vault, provider model discovery, Free/Plus/Pro credential pools, one-time NOVARIS key issuance, model listing and OpenAI-compatible chat-completions routing with credential failover.
+- `schema.sql`: D1 schema for encrypted credentials, plan assignments, customer-key hashes and admin sessions.
+- `wrangler.toml`: Cloudflare Worker and D1 binding template.
+
+### Required setup before deployment
+
+1. Create a Cloudflare D1 database and replace `database_id` in `apps/forge-api/wrangler.toml`.
+2. Set `ALLOWED_ORIGINS` to the exact HTTPS origin of the deployed Forge static site.
+3. Add Worker secrets `ADMIN_PASSWORD` and `VAULT_ENCRYPTION_KEY`. Generate the latter as a base64-encoded random 32-byte value; keep a secure backup because losing it makes encrypted provider credentials unrecoverable.
+4. Run `wrangler d1 execute novaris-forge --remote --file=apps/forge-api/schema.sql` and deploy from `apps/forge-api`.
+5. Set `window.FORGE_API_BASE` in `apps/forge/api-config.js` to the deployed Worker URL.
+
+The backend never stores raw provider API keys or raw customer API keys in D1: provider credentials are AES-GCM encrypted and customer keys are SHA-256 hashed. Customer keys are returned once at issuance. The admin password is held as a Worker secret; admin sessions are random, hashed in D1 and delivered in Secure, HttpOnly cookies.
+
+Current gateway limits: OpenAI-compatible providers and Gemini are supported; streaming is explicitly rejected; usage is aggregated monthly by estimated/provider-reported tokens. Before selling access, add billing integration, customer identity/ownership management, stronger abuse controls, per-provider spend ceilings, audit exports, and verify each provider's commercial shared-access terms. Provider free tiers must not be assumed to permit resale.
