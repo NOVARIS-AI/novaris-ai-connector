@@ -26,18 +26,19 @@ Do not publish the repository root for the customer-facing site. Publishing the 
 ## Current product features
 
 - Branded NOVARIS FORGE workspace shell and responsive navigation
-- Discover, APIs, Developer tools, Design resources, Open source and Saved resources views
+- Discover, APIs, AI model access, Developer tools, Design resources, Open source and Saved resources views
 - Search, access filters and sorting
 - Brand-led resource cards with provider favicon and official domain
 - Full-page resource workspaces with overview, access/pricing facts, integration examples and official documentation links
 - Copyable quick-start snippets and provider access links
 - Local browser bookmarks using localStorage
 - Responsive desktop and mobile layouts
+- AI provider directory with catalogue model counts, featured model IDs, capability bands and plan-access preview
 - Third-party pricing, availability, quota and licence caveats
 
 ## Important product boundaries
 
-This release is a curated directory and resource workspace, not a hosted API proxy, account system, subscription processor or API-key vault. Links lead to official providers. API credentials must not be entered into this static frontend. Pricing and quotas are provider-controlled and may change. Access labels are indicative classifications, not guarantees of unlimited free use. Each upstream resource has its own licence and terms.
+This release is a curated directory and resource workspace, not a hosted API proxy, account system, subscription processor or API-key vault. The AI model directory is sourced from the connector catalogue snapshot dated 2026-12-14; its reported counts are catalogue entries, not credentials owned by NOVARIS. The displayed capability bands and Free/Plus/Pro gates are NOVARIS editorial policy previews, not independent benchmark results or live entitlement enforcement. Production plan restrictions require authenticated accounts, server-side billing entitlements and a secure backend gateway. Links lead to official providers. API credentials must not be entered into this static frontend or stored in browser localStorage. Pricing, quotas and model availability are provider-controlled and may change. Access labels are indicative classifications, not guarantees of unlimited free use. Each upstream resource has its own licence and terms.
 
 Provider favicons are fetched from Google's public favicon service at runtime. They identify the linked provider and are not endorsements. Some provider documentation may restrict embedding, so documentation is opened at its official source rather than being presented as a potentially broken embedded frame.
 
