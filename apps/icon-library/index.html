@@ -1,43 +1,27 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#09090b">
-  <meta name="description" content="Browse NOVARIS-approved icon collections, compare licences, and copy integration commands.">
-  <title>NOVARIS Icons — Resource Library</title>
-  <link rel="stylesheet" href="./styles.css">
+  <meta name="description" content="Search, preview, copy and download icons from NOVARIS indexed icon collections.">
+  <title>NOVARIS Icons — Icon Explorer</title><link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="NOVARIS Icons home"><span class="brand-mark">N</span><span>NOVARIS<span class="muted"> / RESOURCE LIBRARY</span></span></a>
-    <a class="top-link" href="https://github.com/NOVARIS-AI/novaris-ai-connector">Repository ↗</a>
-  </header>
-  <main class="shell">
-    <section class="hero">
-      <p class="eyebrow">DESIGN RESOURCES · COLLECTION 001</p>
-      <h1>Find the right <span>icons.</span></h1>
-      <p class="intro">Explore icon libraries selected for evaluation and integration. Compare package options, check the licence, and jump to the official source.</p>
-      <div class="stats" id="stats" aria-live="polite"><span>Loading resource catalogue…</span></div>
-    </section>
-    <section class="controls" aria-label="Resource filters">
-      <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search libraries, packages or licences…" autocomplete="off"></label>
-      <div class="filter-row" role="group" aria-label="Collection status">
-        <button class="filter active" data-filter="all" type="button">All collections</button>
-        <button class="filter" data-filter="approved" type="button">Ready to evaluate</button>
-        <button class="filter" data-filter="deferred" type="button">Needs review</button>
-      </div>
-    </section>
-    <section class="section-head"><div><p class="eyebrow">THE DIRECTORY</p><h2 id="result-title">Available collections</h2></div><span id="result-count" class="count"></span></section>
-    <section id="collections" class="grid" aria-live="polite"></section>
-    <section id="empty" class="empty" hidden><h3>No matching collections</h3><p>Try another search term or switch the collection filter.</p></section>
-    <footer>
-      <p><strong>Licensing matters.</strong> A collection's listing does not mean every asset can be redistributed or used commercially without conditions. Review the official licence and asset-level terms before shipping.</p>
-      <p class="footer-links"><a href="../../resources/icons/catalog.json">Machine-readable catalogue</a><a href="https://lucide.dev/guide/react/getting-started">Lucide React setup guide ↗</a></p>
-      <small>NOVARIS Resource Library · Catalogue-backed directory · Not an asset mirror</small>
-    </footer>
-  </main>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js" defer></script>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="./"><span class="brand-mark">N</span><span>NOVARIS<span class="muted"> / ICON EXPLORER</span></span></a><a class="top-link" href="https://github.com/NOVARIS-AI/novaris-ai-connector">Source repository ↗</a></header>
+<main class="shell">
+  <section class="hero"><p class="eyebrow">DESIGN RESOURCES · ICON EXPLORER</p><h1>Icons for every <span>interface.</span></h1><p class="intro">Search real icons, preview them instantly, then copy SVG markup or download the asset. Each icon stays linked to its original collection and licence.</p><div class="stats" id="stats"><span>Loading catalogue…</span></div></section>
+  <section class="explorer-controls">
+    <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search icons: home, search, settings…" autocomplete="off"></label>
+    <label class="select-wrap"><span>COLLECTION</span><select id="collection" aria-label="Icon collection"></select></label>
+    <div class="control-foot"><span id="result-count">Choose a collection to begin</span><span id="source-license"></span></div>
+  </section>
+  <section class="section-head"><div><p class="eyebrow">LIVE ICON RESULTS</p><h2 id="result-title">Explore icons</h2></div><span class="count" id="page-status">Powered by Iconify API</span></section>
+  <section id="icons" class="icon-grid" aria-live="polite"></section>
+  <section id="empty" class="empty" hidden><h3>No icons found</h3><p>Try another keyword or select a different collection.</p></section>
+  <section class="directory"><div><p class="eyebrow">COLLECTION DIRECTORY</p><h2>Know your source.</h2><p>Collection metadata and licence links are loaded from the NOVARIS catalogue. Icon previews are fetched from Iconify's public API; assets are not copied into this repository.</p></div><a class="action" href="../../resources/icons/catalog.json">View source catalogue ↗</a></section>
+  <footer><p><strong>Before commercial use:</strong> verify the selected collection's current licence and any asset-specific conditions. A package or icon appearing here is not a blanket redistribution grant.</p><small>NOVARIS Resource Library · Third-party assets remain with their respective owners.</small></footer>
+</main>
+<div id="preview" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-name"><div class="modal-backdrop" data-close></div><section class="modal-panel"><button class="modal-close" type="button" data-close aria-label="Close preview">×</button><div class="preview-art" id="preview-art"></div><p class="eyebrow">ICON PREVIEW</p><h2 id="preview-name"></h2><p id="preview-meta" class="muted"></p><div class="preview-actions"><button class="action primary" id="copy-svg" type="button">Copy SVG</button><button class="action" id="download-svg" type="button">Download SVG</button><button class="action" id="copy-name" type="button">Copy icon name</button></div><p class="notes" id="preview-license"></p></section></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./app.js" defer></script>
+</body></html>
