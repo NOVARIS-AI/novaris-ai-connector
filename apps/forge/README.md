@@ -7,23 +7,21 @@ A static, responsive developer-resource platform interface. The customer-facing 
 From the repository root:
 
 ```bash
-npx serve .
+npx serve apps/forge
 ```
 
-Open `http://localhost:3000/apps/forge/`.
-
-Or run from this directory with a static server and open its root.
+Open `http://localhost:3000/`.
 
 ## Deploy to Render
 
 Create a Render **Static Site** connected to `NOVARIS-AI/novaris-ai-connector`.
 
-- Root directory: repository root (blank)
-- Build command: none
+- Root directory: `apps/forge`
+- Build command: leave blank
 - Publish directory: `.`
-- After deployment, open `/apps/forge/`
+- The deployed site's root URL opens NOVARIS FORGE directly.
 
-The app is plain HTML, CSS and JavaScript. No build step or environment variables are required.
+Do not publish the repository root for the customer-facing site. Publishing the repository root exposes the repository's folder listing instead of opening the product. The app is plain HTML, CSS and JavaScript; no build step or environment variables are required.
 
 ## Included in this first product build
 
