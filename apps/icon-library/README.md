@@ -1,27 +1,34 @@
-# NOVARIS Icon Library
+# NOVARIS Icon Explorer
 
-A lightweight, static customer-facing browser for the icon-source catalogue in `resources/icons/catalog.json`.
+A responsive, static icon browser powered by the NOVARIS source catalogue and Iconify's public API.
 
-## What works
+## Features
 
-- Search collection names, package names, licence labels and descriptions.
-- Filter source-checked collections separately from collections awaiting licence review.
-- Copy an npm install command for package-backed collections.
-- Open each collection's official website, source repository and licence.
-- Responsive layout for desktop and mobile.
+- Search real icons across supported collections.
+- Switch between Lucide, Heroicons, Tabler, Phosphor, Iconoir, Remix Icon, Feather, Bootstrap Icons, Radix Icons and Material Symbols.
+- Preview individual icons in a detail modal.
+- Copy raw SVG markup, download an SVG file, or copy the collection-qualified icon name.
+- Show the selected collection's licence and official source.
+- Mobile-responsive grid and keyboard-dismissable preview.
 
-## Run locally
+## Run and deploy on Render
 
-Serve the repository root with any static HTTP server, then open:
+This is a static site; it needs no build command, backend, environment variables or API key.
 
-`/apps/icon-library/`
+1. Create a **Static Site** on Render and connect this repository.
+2. Set the **Root Directory** to the repository root (leave it blank).
+3. Set **Build Command** to blank / none.
+4. Set **Publish Directory** to `.`.
+5. Deploy. Open `/apps/icon-library/`.
 
-The page loads its data from `/resources/icons/catalog.json`. Opening the HTML directly with a `file://` URL will not work because browsers block local fetch requests.
+The browser fetches its catalogue from `/resources/icons/catalog.json` and icon SVGs/search results from `https://api.iconify.design`. The site must be served over HTTP(S); opening the HTML as a local file will not work.
 
-## Deployment
+## Data and licensing
 
-This is a static site with no build step and no server-side dependencies. For a static-host deployment, use the repository root as the project root and publish the repository contents; the browser is available at `/apps/icon-library/`.
+The NOVARIS catalogue records official source URLs and licence metadata. Iconify is used as a delivery/search API; it does not change the underlying licence of any icon set. Each collection keeps its own licence. Verify the current upstream licence and any asset-level conditions before commercial use, bundling or redistribution. This app does not mirror or claim ownership of third-party icon artwork.
 
-## Scope and licensing
+## Current limitations
 
-This first browser release is a searchable collection directory, not a mirror of the upstream SVG artwork. It does not rehost icon files or claim ownership of third-party collections. The catalogue's source-status labels record metadata checks, not legal advice or blanket approval for every icon. Review upstream terms and asset-level restrictions before redistribution or commercial use.
+- Search and previews require a network connection to Iconify's public API.
+- Search is scoped to one collection at a time.
+- The browser does not yet support user accounts, favourites, saved projects or a self-hosted icon cache.
