@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "name": "NOVARIS Icon Sources",
+  "purpose": "Machine-readable registry of upstream icon libraries approved for evaluation and integration. This is source metadata, not a vendored copy of the icon artwork.",
+  "generatedAt": "2026-12-15",
+  "integrationTarget": "React/web applications",
+  "policies": {
+    "verifyUpstreamLicenseBeforeEachRelease": true,
+    "preserveLicenseNotices": true,
+    "neverInferAssetLicenseFromDirectoryLicense": true,
+    "keepPerIconSetProvenance": true,
+    "doNotProxyOrRehostUpstreamAssetsWithoutReview": true
+  },
+  "collections": [
+    {
+      "id": "lucide",
+      "name": "Lucide",
+      "website": "https://lucide.dev",
+      "repository": "https://github.com/lucide-icons/lucide",
+      "license": "ISC",
+      "licenseFile": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+      "package": "lucide-react",
+      "integration": "npm-package",
+      "sourceStatus": "official-source-and-license-checked",
+      "notes": "React package is published from the official monorepo. Keep the ISC notice and review the additional Feather-derived icon notice in the upstream license."
+    },
+    {
+      "id": "heroicons",
+      "name": "Heroicons",
+      "website": "https://heroicons.com",
+      "repository": "https://github.com/tailwindlabs/heroicons",
+      "license": "MIT",
+      "licenseFile": "https://github.com/tailwindlabs/heroicons/blob/master/LICENSE",
+      "package": "@heroicons/react",
+      "integration": "npm-package",
+      "sourceStatus": "official-repository-and-package-metadata-checked",
+      "notes": "Official React package; includes outline/solid variants and multiple sizes."
+    },
+    {
+      "id": "tabler",
+      "name": "Tabler Icons",
+      "website": "https://tabler.io/icons",
+      "repository": "https://github.com/tabler/tabler-icons",
+      "license": "MIT",
+      "licenseFile": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+      "package": "@tabler/icons-react",
+      "integration": "npm-package",
+      "sourceStatus": "official-repository-and-package-metadata-checked",
+      "notes": "Official React package; import individual icons to keep bundles small."
+    },
+    {
+      "id": "phosphor",
+      "name": "Phosphor",
+      "website": "https://phosphoricons.com",
+      "repository": "https://github.com/phosphor-icons/core",
+      "license": "MIT",
+      "licenseFile": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+      "package": "@phosphor-icons/react",
+      "integration": "npm-package",
+      "sourceStatus": "official-core-package-metadata-checked",
+      "notes": "Multiple weights are available. Core package metadata confirms MIT; use official React package for React UI."
+    },
+    {
+      "id": "iconoir",
+      "name": "Iconoir",
+      "website": "https://iconoir.com",
+      "repository": "https://github.com/iconoir-icons/iconoir",
+      "license": "MIT",
+      "licenseFile": "https://github.com/iconoir-icons/iconoir/blob/main/LICENSE",
+      "package": "iconoir-react",
+      "integration": "npm-package",
+      "sourceStatus": "official-repository-and-package-metadata-checked",
+      "notes": "Official React package metadata identifies MIT; supports regular and solid variants."
+    },
+    {
+      "id": "remix-icon",
+      "name": "Remix Icon",
+      "website": "https://remixicon.com",
+      "repository": "https://github.com/Remix-Design/RemixIcon",
+      "license": "Remix Icon License v1.0 (custom)",
+      "licenseFile": "https://github.com/Remix-Design/RemixIcon/blob/master/License",
+      "package": "remixicon",
+      "integration": "npm-package-or-svg-assets",
+      "sourceStatus": "official-license-and-package-metadata-checked",
+      "notes": "Do not label this MIT or Apache. Preserve and follow the project's own licence text; review conditions for standalone redistribution of icon packs."
+    },
+    {
+      "id": "feather",
+      "name": "Feather",
+      "website": "https://feathericons.com",
+      "repository": "https://github.com/feathericons/feather",
+      "license": "MIT",
+      "licenseFile": "https://github.com/feathericons/feather/blob/main/LICENSE",
+      "package": "feather-icons",
+      "integration": "npm-package-or-svg-assets",
+      "sourceStatus": "official-repository-and-package-metadata-checked",
+      "notes": "Legacy package; evaluate maintenance and use Lucide as the actively maintained Feather-derived alternative where appropriate."
+    },
+    {
+      "id": "bootstrap-icons",
+      "name": "Bootstrap Icons",
+      "website": "https://icons.getbootstrap.com",
+      "repository": "https://github.com/twbs/icons",
+      "license": "MIT",
+      "licenseFile": "https://github.com/twbs/icons/blob/main/LICENSE",
+      "package": "bootstrap-icons",
+      "integration": "npm-package-or-svg-assets",
+      "sourceStatus": "official-repository-and-package-metadata-checked",
+      "notes": "Official SVG files and icon font are shipped by the package."
+    },
+    {
+      "id": "radix-icons",
+      "name": "Radix Icons",
+      "website": "https://www.radix-ui.com/icons",
+      "repository": "https://github.com/radix-ui/icons",
+      "license": "MIT",
+      "licenseFile": "https://github.com/radix-ui/icons/blob/main/LICENSE",
+      "package": "@radix-ui/react-icons",
+      "integration": "npm-package",
+      "sourceStatus": "official-repository-and-package-metadata-checked",
+      "notes": "Official React package; compact interface-oriented icon set."
+    },
+    {
+      "id": "material-design-icons",
+      "name": "Material Design Icons",
+      "website": "https://fonts.google.com/icons",
+      "repository": "https://github.com/google/material-design-icons",
+      "license": "Apache-2.0",
+      "licenseFile": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+      "package": null,
+      "integration": "official-svg-or-font-assets",
+      "sourceStatus": "official-repository-and-license-checked",
+      "notes": "Use official Google assets or font distribution. Keep Apache-2.0 notices and verify font/asset subdirectory terms."
+    }
+  ],
+  "deferred": [
+    {
+      "id": "iconify",
+      "name": "Iconify",
+      "website": "https://iconify.design",
+      "reason": "Iconify aggregates many independent icon sets. Each collection retains its own licence; integrate only after selecting and auditing individual collections."
+    },
+    {
+      "id": "font-awesome-free",
+      "name": "Font Awesome Free",
+      "website": "https://fontawesome.com",
+      "reason": "Separate licences apply to code, fonts and icons; attribution and brand-mark conditions require a dedicated review."
+    },
+    {
+      "id": "flaticon",
+      "name": "Flaticon",
+      "website": "https://www.flaticon.com",
+      "reason": "Free use can require attribution and paid plans have different terms; do not bundle until exact asset-level terms are checked."
+    },
+    {
+      "id": "icons8",
+      "name": "Icons8",
+      "website": "https://icons8.com/icons",
+      "reason": "Usage and redistribution terms vary by plan and asset; do not assume free commercial redistribution."
+    },
+    {
+      "id": "streamline",
+      "name": "Streamline",
+      "website": "https://www.streamlinehq.com",
+      "reason": "Free and paid asset terms vary; perform plan-specific review before integration."
+    },
+    {
+      "id": "noun-project",
+      "name": "The Noun Project",
+      "website": "https://thenounproject.com",
+      "reason": "Attribution and licence conditions vary by icon and plan; asset-level review required."
+    }
+  ]
+}
