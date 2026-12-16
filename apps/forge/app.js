@@ -39,7 +39,7 @@ const resources=[
 {id:"sentry",name:"Sentry",category:"Developer tools",type:"tools",access:"freemium",provider:"Sentry",initial:"S",photo:"data",description:"Application monitoring and error tracking for debugging production software.",url:"https://sentry.io/",key:"https://sentry.io/signup/",pricing:"Free developer tier; paid event volume",docs:"https://docs.sentry.io/",snippet:'npm install @sentry/browser\nSentry.init({ dsn: "YOUR_DSN" });',note:"Event quotas and data retention depend on the selected plan."}
 ];
 resources.push(...(window.FORGE_EXTRA_RESOURCES||[]));
-let view="discover",filter="all",saved=new Set(JSON.parse(localStorage.getItem("forge-saved")||"[]"));
+let view="discover",filter="all",saved=(()=>{try{const value=JSON.parse(localStorage.getItem("forge-saved")||"[]");return new Set(Array.isArray(value)?value.filter(x=>typeof x==="string"):[])}catch(error){console.warn("NOVARIS FORGE: saved resources could not be restored",error);return new Set()}})();
 let modelPlan="free",modelFilter="all";
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function notify(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove("show"),2100)}
@@ -72,7 +72,7 @@ function renderModelDepartment(){
  $("#model-department").querySelectorAll("[data-model-filter]").forEach(b=>b.classList.toggle("selected",b.dataset.modelFilter===modelFilter));
 }
 
-function toggleSave(id){if(saved.has(id)){saved.delete(id);notify("Removed from saved resources")}else{saved.add(id);notify("Added to saved resources")}localStorage.setItem("forge-saved",JSON.stringify([...saved]));render()}
+function toggleSave(id){if(saved.has(id)){saved.delete(id);notify("Removed from saved resources")}else{saved.add(id);notify("Added to saved resources")}try{localStorage.setItem("forge-saved",JSON.stringify([...saved]))}catch(error){console.warn("NOVARIS FORGE: browser storage is unavailable",error)}render()}
 function openDetail(id){
 const r=resources.find(x=>x.id===id);if(!r)return;
 const host=(()=>{try{return new URL(r.url).hostname.replace(/^www\./,"")}catch{return "Official provider"}})();
