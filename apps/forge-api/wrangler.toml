@@ -5,8 +5,8 @@ compatibility_date = "2026-12-15"
 [[d1_databases]]
 binding = "DB"
 database_name = "novaris-forge"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "f8d3db15-a8cf-4a14-9efd-5380ce11d352"
 
 [vars]
-ALLOWED_ORIGINS = "https://REPLACE-WITH-YOUR-FORGE-DOMAIN"
+ALLOWED_ORIGINS = "https://novaris-ai-connector.onrender.com"
 DEBUG_ERRORS = "false"
