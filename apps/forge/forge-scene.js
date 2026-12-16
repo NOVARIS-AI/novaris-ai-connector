@@ -13,31 +13,31 @@ if (canvas && stage) {
   const group = new THREE.Group();
   scene.add(group);
 
-  scene.add(new THREE.AmbientLight(0xb8c4ff, 1.2));
-  const key = new THREE.PointLight(0xc4f06a, 22, 18);
+  scene.add(new THREE.AmbientLight(0xd7e5ff, 1.2));
+  const key = new THREE.PointLight(0x4d8dff, 22, 18);
   key.position.set(3, 3, 4);
   scene.add(key);
-  const violet = new THREE.PointLight(0x8e7bff, 19, 16);
+  const violet = new THREE.PointLight(0x6f91df, 19, 16);
   violet.position.set(-3, -2, 3);
   scene.add(violet);
 
   const coreGeometry = new THREE.IcosahedronGeometry(1.28, 2);
   const core = new THREE.Mesh(coreGeometry, new THREE.MeshPhysicalMaterial({
-    color: 0x171e28, metalness: 0.72, roughness: 0.23,
-    emissive: 0x28264c, emissiveIntensity: 0.55, clearcoat: 1, clearcoatRoughness: 0.18
+    color: 0x263b5c, metalness: 0.72, roughness: 0.23,
+    emissive: 0x294a7c, emissiveIntensity: 0.55, clearcoat: 1, clearcoatRoughness: 0.18
   }));
   group.add(core);
   const wire = new THREE.Mesh(
     new THREE.IcosahedronGeometry(1.31, 2),
-    new THREE.MeshBasicMaterial({ color: 0xc4f06a, wireframe: true, transparent: true, opacity: 0.36 })
+    new THREE.MeshBasicMaterial({ color: 0x4d8dff, wireframe: true, transparent: true, opacity: 0.36 })
   );
   group.add(wire);
 
-  const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x9d91ff, transparent: true, opacity: 0.62 });
+  const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x9bbcff, transparent: true, opacity: 0.62 });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.83, 0.012, 8, 150), ringMaterial);
   ring.rotation.set(1.12, 0.24, -0.3);
   group.add(ring);
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.08, 0.008, 8, 150), new THREE.MeshBasicMaterial({ color: 0xc4f06a, transparent: true, opacity: 0.35 }));
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.08, 0.008, 8, 150), new THREE.MeshBasicMaterial({ color: 0x4d8dff, transparent: true, opacity: 0.35 }));
   ring2.rotation.set(0.35, 1.08, 0.42);
   group.add(ring2);
 
