@@ -107,4 +107,13 @@ $("#sort").addEventListener("change",render);$("#reset-search").addEventListener
 $("#detail-close").addEventListener("click",closeDetail);backdrop.addEventListener("click",closeDetail);document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDetail();$("#about-modal").hidden=true}if(e.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();search.focus()}});
 $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 $("#help-button").addEventListener("click",()=>$("#about-modal").hidden=false);$$("[data-about-close]").forEach(b=>b.addEventListener("click",()=>$("#about-modal").hidden=true));
-render();
+try {
+  render();
+} catch (error) {
+  console.error("NOVARIS FORGE catalogue failed to render", error);
+  if (count) count.textContent = "Catalogue unavailable";
+  if (grid) {
+    grid.hidden = false;
+    grid.innerHTML = '<div class="catalogue-error"><strong>We could not load the directory.</strong><p>Refresh this page to try again. If the issue continues, check your browser connection.</p><button type="button" onclick="location.reload()">Retry</button></div>';
+  }
+}
