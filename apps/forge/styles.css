@@ -146,3 +146,35 @@
 
 .keyhub-admin-login{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:13px;background:#151e27;border:1px solid #394754;border-radius:6px}.keyhub-admin-login[hidden]{display:none}.keyhub-admin-login>div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:180px}.keyhub-admin-login b{font-size:10px;color:#e6edf2}.keyhub-admin-login small,.keyhub-optional{font-size:8px;color:#8997a4}.keyhub-admin-login input{min-width:180px;flex:1;background:#0e141b;border:1px solid #35414c;border-radius:5px;padding:10px;color:#e5ebef;font-size:10px}
 .kh-toggle{border:1px solid #485662;border-radius:4px;background:#202a33;color:#c5d0d8;padding:6px 8px;font-size:8px}.kh-toggle:hover{border-color:#d4f28e;color:#d4f28e}
+
+/* NOVARIS FORGE — immersive 3D visual system */
+:root{--forge-glow:rgba(196,240,106,.22);--forge-cyan:#7de8d2}
+body{background:radial-gradient(ellipse at 78% 8%,rgba(102,91,190,.105),transparent 33%),radial-gradient(ellipse at 45% 45%,rgba(62,107,93,.07),transparent 45%),var(--bg)}
+.main-area{background-image:radial-gradient(rgba(168,156,255,.12) .65px,transparent .65px);background-size:25px 25px;background-attachment:fixed}
+.content{position:relative}
+.welcome-row{min-height:285px;padding:23px 0 18px;position:relative;isolation:isolate}
+.welcome-row:before{content:"";position:absolute;z-index:-1;inset:-15px -30px 0 -30px;background:radial-gradient(ellipse at 77% 50%,rgba(117,102,230,.15),transparent 42%),radial-gradient(ellipse at 88% 78%,rgba(196,240,106,.09),transparent 38%);pointer-events:none}
+.welcome-row h1{font-size:clamp(39px,4.5vw,61px);text-shadow:0 8px 35px #0008}
+.welcome-copy{font-size:13px;max-width:500px}
+.forge-3d-stage{width:min(42%,430px);height:270px;min-width:270px;perspective:1000px;overflow:visible;isolation:isolate}
+.forge-3d-stage:before{content:"";position:absolute;inset:12% 8%;border-radius:50%;background:radial-gradient(ellipse,rgba(122,107,255,.19),rgba(196,240,106,.08) 38%,transparent 72%);filter:blur(22px);z-index:-1}
+.forge-3d-stage:after{content:"";position:absolute;inset:5% 8%;border:1px solid rgba(173,183,204,.08);border-radius:50%;transform:rotateX(68deg) rotateZ(-15deg);box-shadow:0 0 45px rgba(127,113,255,.1),inset 0 0 45px rgba(127,113,255,.05);pointer-events:none}
+.forge-3d-stage .art-grid{inset:8% 0;background-size:24px 24px;opacity:.38;mask-image:radial-gradient(ellipse,#000 10%,transparent 72%)}
+#forge-3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;filter:drop-shadow(0 18px 35px rgba(0,0,0,.35))}
+.forge-orbit-label{position:absolute;z-index:2;padding:7px 10px;border:1px solid rgba(198,208,226,.2);background:rgba(17,21,30,.72);backdrop-filter:blur(12px);border-radius:6px;color:#dfe7e0;font:8px ui-monospace,monospace;letter-spacing:.12em;box-shadow:0 8px 30px #0005}
+.orbit-label-a{top:17%;left:0;transform:rotate(-8deg)}
+.orbit-label-b{right:0;bottom:22%;transform:rotate(7deg)}
+.forge-stage-caption{position:absolute;z-index:2;bottom:3px;left:50%;transform:translateX(-50%);white-space:nowrap;font:8px ui-monospace,monospace;letter-spacing:.16em;color:#aeb7c5}
+.forge-stage-caption b{color:var(--accent);font-weight:500}
+.stage-live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);margin-right:7px}
+.forge-3d-fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 38px/1.05 "Space Grotesk";letter-spacing:.12em;color:#e8ecf2;text-shadow:0 0 25px #a89cff}
+.forge-3d-fallback b{color:var(--accent)}
+/* Tactile depth on the catalogue and editorial cards */
+.feature-card,.resource-card,.keyhub-panel,.model-provider-card{transform-style:preserve-3d;transition:transform .28s ease,border-color .25s,box-shadow .28s}
+.feature-card:hover{transform:perspective(900px) rotateX(1deg) rotateY(-1deg) translateY(-4px);box-shadow:0 22px 55px #0006,0 0 0 1px rgba(196,240,106,.12)}
+.resource-card:hover{transform:perspective(900px) rotateX(1.2deg) rotateY(-1.2deg) translateY(-4px);box-shadow:0 18px 38px #0006,0 0 0 1px rgba(196,240,106,.1)}
+.global-search{background:linear-gradient(120deg,rgba(24,29,41,.94),rgba(14,18,25,.9));box-shadow:0 12px 38px #0003,inset 0 1px rgba(255,255,255,.035)}
+.metrics{backdrop-filter:blur(10px)}
+@media(max-width:900px){.welcome-row{min-height:250px}.forge-3d-stage{width:38%;min-width:230px;height:230px}}
+@media(max-width:650px){.welcome-row{align-items:flex-start;flex-direction:column;gap:6px;padding:18px 0 8px}.welcome-row h1{font-size:39px}.forge-3d-stage{width:100%;height:220px;min-width:0;margin:0 auto}.forge-orbit-label{font-size:7px}.forge-stage-caption{bottom:0}.main-area{background-size:22px 22px}.resource-card:hover,.feature-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.feature-card,.resource-card{transition:none}.feature-card:hover,.resource-card:hover{transform:none}}
