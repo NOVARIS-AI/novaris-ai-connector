@@ -87,3 +87,8 @@ A deployable Cloudflare Worker backend now lives in `apps/forge-api/`:
 The backend never stores raw provider API keys or raw customer API keys in D1: provider credentials are AES-GCM encrypted and customer keys are SHA-256 hashed. Customer keys are returned once at issuance. The admin password is held as a Worker secret; admin sessions are random, hashed in D1 and delivered in Secure, HttpOnly cookies.
 
 Current gateway limits: OpenAI-compatible providers and Gemini are supported; streaming is explicitly rejected; usage is aggregated monthly by estimated/provider-reported tokens. Before selling access, add billing integration, customer identity/ownership management, stronger abuse controls, per-provider spend ceilings, audit exports, and verify each provider's commercial shared-access terms. Provider free tiers must not be assumed to permit resale.
+
+
+## Immersive 3D visual layer
+
+The Discover hero now uses a lightweight Three.js WebGL scene: a metallic geometric core, orbiting rings, ambient particles and pointer-responsive movement. The scene adapts its pixel ratio and particle count for smaller screens, pauses when it is off-screen or the page is hidden, and respects reduced-motion preferences. The rest of the interface uses restrained depth, glass-like surfaces and subtle perspective hover effects. Three.js is loaded as an ES module from jsDelivr; if the CDN or WebGL is unavailable, the rest of the directory remains usable.
