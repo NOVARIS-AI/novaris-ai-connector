@@ -106,6 +106,9 @@ $$("[data-query]").forEach(b=>b.addEventListener("click",()=>{search.value=b.dat
 $("#sort").addEventListener("change",render);$("#reset-search").addEventListener("click",()=>{search.value="";filter="all";$$(".filter-pill").forEach(b=>b.classList.toggle("selected",b.dataset.filter==="all"));render()});
 $("#detail-close").addEventListener("click",closeDetail);backdrop.addEventListener("click",closeDetail);document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDetail();$("#about-modal").hidden=true}if(e.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();search.focus()}});
 $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+// Keep both sliding workspaces dismissible on touch and desktop.
+document.addEventListener("click",e=>{if(!(e.target instanceof Element))return;const sidebar=$("#sidebar"),menu=$("#mobile-menu");if(sidebar.classList.contains("open")&&!sidebar.contains(e.target)&&!menu.contains(e.target))sidebar.classList.remove("open");if(e.target.closest("#detail-close,[data-close-detail]"))closeDetail()},{capture:true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sidebar").classList.remove("open");closeDetail()}});
 $("#help-button").addEventListener("click",()=>$("#about-modal").hidden=false);$$("[data-about-close]").forEach(b=>b.addEventListener("click",()=>$("#about-modal").hidden=true));
 try {
   render();
