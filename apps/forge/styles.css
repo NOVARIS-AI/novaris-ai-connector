@@ -532,3 +532,10 @@ button:active{transform:translateY(1px) scale(.985)}
 .detail-panel.open{transform:translateX(0);opacity:1;pointer-events:auto}
 .detail-backdrop:not(.open){opacity:0;pointer-events:none}
 .detail-backdrop.open{opacity:1;pointer-events:auto}
+
+
+/* Drawer dismissal hardening: closed panels must never intercept taps. */
+@media(max-width:760px){.sidebar{transform:translate3d(-105%,0,0);pointer-events:none;visibility:hidden}.sidebar.open{transform:translate3d(0,0,0);pointer-events:auto;visibility:visible}}
+.detail-panel:not(.open){visibility:hidden;transition:transform .42s cubic-bezier(.2,.75,.25,1),opacity .35s ease,visibility 0s linear .42s}
+.detail-panel.open{visibility:visible;transition:transform .42s cubic-bezier(.2,.75,.25,1),opacity .35s ease,visibility 0s}
+.detail-close{pointer-events:auto;touch-action:manipulation;cursor:pointer}
