@@ -13,6 +13,10 @@ Cloudflare Worker API for the NOVARIS FORGE Multi-key Hub.
 - NOVARIS customer keys are generated randomly, returned once, and stored only as SHA-256 hashes.
 - `GET /v1/models` and non-streaming `POST /v1/chat/completions` use the customer key, enforce plan model access and monthly usage limits, and fail over to another assigned credential when one fails.
 
+## Health check
+
+After deployment, open `https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev/health`. A successful response confirms that the Worker is running and can query its D1 binding. It does not test provider credentials; add and probe those from the authenticated Multi-key Hub.
+
 ## Deploy
 
 Run these commands from this directory.
