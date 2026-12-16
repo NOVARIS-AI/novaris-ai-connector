@@ -526,3 +526,9 @@ button:active{transform:translateY(1px) scale(.985)}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important;transition-delay:0ms!important}
  .motion-reveal,.motion-reveal.motion-from-left,.motion-reveal.motion-from-right{opacity:1;transform:none;will-change:auto}
 }
+
+/* Critical: keep the full-screen resource workspace completely off-canvas until opened */
+.detail-panel:not(.open){transform:translateX(100%);opacity:0;pointer-events:none}
+.detail-panel.open{transform:translateX(0);opacity:1;pointer-events:auto}
+.detail-backdrop:not(.open){opacity:0;pointer-events:none}
+.detail-backdrop.open{opacity:1;pointer-events:auto}
