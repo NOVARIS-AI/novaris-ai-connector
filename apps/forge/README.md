@@ -92,3 +92,8 @@ Current gateway limits: OpenAI-compatible providers and Gemini are supported; st
 ## Immersive 3D visual layer
 
 The Discover hero now uses a lightweight Three.js WebGL scene: a metallic geometric core, orbiting rings, ambient particles and pointer-responsive movement. The scene adapts its pixel ratio and particle count for smaller screens, pauses when it is off-screen or the page is hidden, and respects reduced-motion preferences. The rest of the interface uses restrained depth, glass-like surfaces and subtle perspective hover effects. Three.js is loaded as an ES module from jsDelivr; if the CDN or WebGL is unavailable, the rest of the directory remains usable.
+
+
+## Full-workspace 3D depth system
+
+The 3D design language now extends beyond the Discover hero: catalogue resource tiles, featured showcases, model-provider cards, Multi-key Hub panels, plan metrics, credential rows, and full resource profiles use layered geometry, restrained glow, perspective and pointer-responsive tilt. On touch devices the interactions are disabled to avoid accidental motion; reduced-motion preferences are respected. The separate `forge-depth.js` controller observes dynamically rendered cards so search, filters, plan changes and profile navigation receive the same treatment. The Three.js hero remains the primary real-time WebGL scene; the rest uses GPU-friendly CSS 3D transforms to keep the experience lighter on mobile.
