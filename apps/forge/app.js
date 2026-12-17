@@ -47,7 +47,25 @@ function viewName(v){return({discover:"Discover",apis:"APIs",modelkeys:"AI model
 function setView(v){view=v;$("#model-department").hidden=v!=="modelkeys";$("#keyhub-section").hidden=v!=="keyhub";$("#catalogue").style.display=["modelkeys","keyhub"].includes(v)?"none":"";$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===v));$("#crumb").textContent=viewName(v);$("#page-title").innerHTML=v==="discover"?'Find the right tools.<br><em>Make better things.</em>':v==="saved"?'Your toolkit,<br><em>all in one place.</em>':v==="collections"?'A better way to<br><em>find your stack.</em>':viewName(v)+'<br><em>for people who build.</em>';$("#page-description").textContent=({discover:"A working directory of APIs, developer tools, open-source projects and design resources — selected for people who build.",apis:"Explore developer APIs, model endpoints and services. Check provider documentation for current access, quotas and pricing.",tools:"Practical software for building, testing, deploying and maintaining products.",design:"A curated starting point for icon systems, typography and creative assets.",opensource:"Useful open-source projects and libraries, with their upstream licences and documentation.",saved:"The resources you've bookmarked in this browser.",collections:"Browse the main resource families in NOVARIS FORGE.",modelkeys:"Compare AI model providers, model capability bands and NOVARIS plan access. Provider keys are created and managed by each official provider.",keyhub:"Manage provider credential pools, plan assignments, live model availability and NOVARIS customer access keys."})[v];$("#catalogue-title").textContent=v==="discover"?"Explore resources":viewName(v);$("#catalogue-subtitle").textContent=v==="saved"?"Your locally saved resources.": "Useful products, with the details that matter.";$("#featured-section").style.display=["discover","collections"].includes(v)?"":"none";filter="all";$$(".filter-pill").forEach(b=>b.classList.toggle("selected",b.dataset.filter==="all"));render();$("#sidebar").classList.remove("open");if(v==="keyhub")window.FORGE_KEY_HUB?.init();}
 function currentItems(){let list=resources.filter(r=>{if(view==="apis")return r.type==="apis";if(view==="tools")return r.type==="tools";if(view==="design")return r.type==="design";if(view==="opensource")return r.type==="opensource";if(view==="saved")return saved.has(r.id);return true});const q=search.value.trim().toLowerCase();if(q)list=list.filter(r=>(r.name+" "+r.description+" "+r.category+" "+r.provider).toLowerCase().includes(q));if(filter!=="all")list=list.filter(r=>filter==="free"?r.access==="free":filter==="freemium"?r.access==="freemium":r.access==="paid");const sort=$("#sort").value;if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));if(sort==="free")list.sort((a,b)=>({free:0,freemium:1,paid:2}[a.access]-{free:0,freemium:1,paid:2}[b.access]));return list}
 function providerMark(r){let host="";try{host=new URL(r.url).hostname.replace(/^www\./,"")}catch{}const logo=host?"https://www.google.com/s2/favicons?domain="+encodeURIComponent(host)+"&sz=128":"";return '<div class="resource-art"><div class="art-topline"><span>'+safe(r.category.toUpperCase())+'</span><span class="art-index">NF / '+safe(r.initial)+'</span></div><div class="art-brand"><span class="art-logo">'+(logo?'<img loading="lazy" src="'+logo+'" alt="">':"")+'</span><div><b>'+safe(r.name)+'</b><small>'+safe(r.provider)+'</small></div></div><div class="art-bottomline"><span>OFFICIAL RESOURCE</span><span class="art-domain">'+safe(host)+'</span></div></div>'}
-function render(){if(view==="keyhub"){window.FORGE_KEY_HUB?.render();return}if(view==="modelkeys"){renderModelDepartment();return}$("#catalogue").style.display="";const items=currentItems();count.textContent=items.length+" resources";$("#saved-count").textContent=saved.size;grid.innerHTML=items.map(r=>'<article class="resource-card">'+providerMark(r)+'<button class="save-button '+(saved.has(r.id)?"saved":"")+'" data-save="'+r.id+'" aria-label="'+(saved.has(r.id)?"Remove saved resource":"Save resource")+'">'+(saved.has(r.id)?"★":"☆")+'</button><div class="resource-body"><div class="resource-title-row"><span class="resource-logo">'+safe(r.initial)+'</span><h3>'+safe(r.name)+'</h3></div><p class="resource-description">'+safe(r.description)+'</p><div class="resource-meta"><span class="access-label '+r.access+'">'+({free:"FREE",freemium:"FREE TIER",paid:"PAID",check:"CHECK TERMS"}[r.access])+'</span><span class="source-label">'+safe(r.provider)+'</span></div><button class="card-open" data-open="'+r.id+'">View resource details ↗</button></div></article>').join("");empty.hidden=items.length!==0;grid.hidden=items.length===0;$$("[data-open]").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.open)));$$("[data-save]").forEach(b=>b.addEventListener("click",()=>toggleSave(b.dataset.save)))}
+function renderCollections(){
+ const groups=[
+  {id:"apis",title:"APIs & services",desc:"Weather, data, payments, AI and application interfaces.",type:"apis",icon:"⌘"},
+  {id:"tools",title:"Developer tools",desc:"Build, test, debug, automate and ship software.",type:"tools",icon:"▦"},
+  {id:"design",title:"Design resources",desc:"Icons, typography, illustrations and creative assets.",type:"design",icon:"✳"},
+  {id:"opensource",title:"Open-source projects",desc:"Libraries, frameworks and community-built software.",type:"opensource",icon:"◇"},
+  {id:"modelkeys",title:"AI model directory",desc:"Compare model providers, featured models and access routes.",type:"models",icon:"✦"}
+ ];
+ const q=search.value.trim().toLowerCase();
+ const visible=groups.filter(g=>(g.title+" "+g.desc).toLowerCase().includes(q));
+ grid.innerHTML=visible.map(g=>{
+  const total=g.type==="models"?(window.FORGE_MODEL_DIRECTORY?.providers||[]).length:resources.filter(r=>r.type===g.type).length;
+  return '<button type="button" class="collection-card" data-collection-view="'+g.id+'"><span class="collection-card-icon">'+g.icon+'</span><span class="collection-card-copy"><b>'+safe(g.title)+'</b><small>'+safe(g.desc)+'</small></span><span class="collection-card-count">'+total+' '+(g.type==="models"?"providers":"resources")+'</span><span class="collection-card-arrow">↗</span></button>';
+ }).join("");
+ count.textContent=visible.length+" collections";
+ grid.hidden=visible.length===0;empty.hidden=visible.length!==0;
+ $("#filters").hidden=true;$(".sort-wrap").hidden=true;
+}
+function render(){if(view==="keyhub"){window.FORGE_KEY_HUB?.render();return}if(view==="modelkeys"){renderModelDepartment();return}$("#catalogue").style.display="";if(view==="collections"){renderCollections();return}$("#filters").hidden=false;$(".sort-wrap").hidden=false;const items=currentItems();count.textContent=items.length+" resources";$("#saved-count").textContent=saved.size;grid.innerHTML=items.map(r=>'<article class="resource-card" data-resource-card="'+safe(r.id)+'" tabindex="0" role="group" aria-label="Open '+safe(r.name)+' resource details">'+providerMark(r)+'<button class="save-button '+(saved.has(r.id)?"saved":"")+'" data-save="'+r.id+'" aria-label="'+(saved.has(r.id)?"Remove saved resource":"Save resource")+'">'+(saved.has(r.id)?"★":"☆")+'</button><div class="resource-body"><div class="resource-title-row"><span class="resource-logo">'+safe(r.initial)+'</span><h3>'+safe(r.name)+'</h3></div><p class="resource-description">'+safe(r.description)+'</p><div class="resource-meta"><span class="access-label '+r.access+'">'+({free:"FREE",freemium:"FREE TIER",paid:"PAID",check:"CHECK TERMS"}[r.access])+'</span><span class="source-label">'+safe(r.provider)+'</span></div><button class="card-open" data-open="'+r.id+'">View resource details ↗</button></div></article>').join("");empty.hidden=items.length!==0;grid.hidden=items.length===0;}
 
 function renderModelDepartment(){
  const directory=window.FORGE_MODEL_DIRECTORY;
@@ -96,7 +114,21 @@ $("#copy-snippet").addEventListener("click",async()=>{try{await navigator.clipbo
 $("#detail-save").addEventListener("click",()=>{toggleSave(id);openDetail(id)});
 }
 function closeDetail(){detail.classList.remove("open");backdrop.classList.remove("open");detail.setAttribute("aria-hidden","true")}
-$$("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+$("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+grid.addEventListener("click",e=>{
+ const saveButton=e.target.closest("[data-save]");
+ if(saveButton){e.stopPropagation();toggleSave(saveButton.dataset.save);return}
+ const collection=e.target.closest("[data-collection-view]");
+ if(collection){setView(collection.dataset.collectionView);return}
+ const openButton=e.target.closest("[data-open]");
+ if(openButton){openDetail(openButton.dataset.open);return}
+ const card=e.target.closest("[data-resource-card]");
+ if(card)openDetail(card.dataset.resourceCard);
+});
+grid.addEventListener("keydown",e=>{
+ const card=e.target.closest("[data-resource-card]");
+ if(card&&e.target===card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openDetail(card.dataset.resourceCard)}
+});
 $("#model-plan-switch").querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{modelPlan=b.dataset.plan;renderModelDepartment()}));
 $("#model-department").querySelectorAll("[data-model-filter]").forEach(b=>b.addEventListener("click",()=>{modelFilter=b.dataset.modelFilter;renderModelDepartment()}));
 $$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;$$(".filter-pill").forEach(x=>x.classList.toggle("selected",x===b));render()}));
@@ -109,7 +141,9 @@ $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("o
 // Keep both sliding workspaces dismissible on touch and desktop.
 document.addEventListener("click",e=>{if(!(e.target instanceof Element))return;const sidebar=$("#sidebar"),menu=$("#mobile-menu");if(sidebar.classList.contains("open")&&!sidebar.contains(e.target)&&!menu.contains(e.target))sidebar.classList.remove("open");if(e.target.closest("#detail-close,[data-close-detail]"))closeDetail()},{capture:true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sidebar").classList.remove("open");closeDetail()}});
-$("#help-button").addEventListener("click",()=>$("#about-modal").hidden=false);$$("[data-about-close]").forEach(b=>b.addEventListener("click",()=>$("#about-modal").hidden=true));
+$("#help-button").addEventListener("click",()=>$("#about-modal").hidden=false);
+$("#profile-more")?.addEventListener("click",()=>$("#about-modal").hidden=false);
+$("[data-about-close]").forEach(b=>b.addEventListener("click",()=>$("#about-modal").hidden=true));
 try {
   render();
 } catch (error) {
