@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("forge-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-<link rel="stylesheet" href="./styles.css?v=forge-20261218-2">
+<link rel="stylesheet" href="./styles.css?v=forge-20261218-3">
 </head>
 <body>
 <div class="app-shell">
@@ -20,6 +20,7 @@
 <button class="nav-item" data-view="apis"><span class="nav-icon">⌘</span> APIs</button>
 <button class="nav-item" data-view="modelkeys"><span class="nav-icon">✦</span> AI model access</button>
 <button class="nav-item" data-view="keyhub"><span class="nav-icon">⌘</span> Multi-key hub</button>
+<button class="nav-item" data-view="console"><span class="nav-icon">▣</span> Developer console</button>
 <button class="nav-item" data-view="tools"><span class="nav-icon">▦</span> Developer tools</button>
 <button class="nav-item" data-view="design"><span class="nav-icon">✳</span> Design resources</button>
 <button class="nav-item" data-view="opensource"><span class="nav-icon">⌘</span> Open source</button>
@@ -74,7 +75,26 @@
 </div>
 <p class="keyhub-footnote">A connected credential is not automatically available: provider health, model permissions, rate limits, remaining quota and commercial-use terms must all pass. Customer keys are generated and stored server-side; only a newly issued key may be shown once to its owner. This interface does not activate provider accounts or create provider credentials by itself.</p>
 </section>
-<section class="featured-section" id="featured-section"><div class="section-heading"><div><p class="eyebrow">EDITOR'S SELECTION</p><h2>Start with the essentials</h2></div><button class="text-button" data-view="discover">View all resources ↗</button></div>
+<section class="developer-console" id="developer-console" hidden>
+<div class="console-head"><div><p class="eyebrow">NOVARIS API WORKSPACE</p><h2>Developer console</h2><p>Connect your NOVARIS customer key, discover the models your plan can use, and send a test request.</p></div><span class="console-status" id="dc-status">Backend not connected</span></div>
+<div class="console-grid">
+<div class="console-main">
+<section class="console-panel"><div class="console-panel-head"><div><p class="eyebrow">01 / AUTHENTICATION</p><h3>Connect your API key</h3></div></div>
+<label class="dc-label" for="dc-key">NOVARIS API key</label><div class="dc-key-row"><input id="dc-key" type="password" autocomplete="off" spellcheck="false" placeholder="nvk_…"><button type="button" id="dc-key-toggle">Show</button></div><p class="dc-note">Your key stays in this page's memory only. It is not saved to local storage or sent anywhere until you test the connection.</p>
+<div class="dc-actions"><button class="kh-button kh-primary" id="dc-connect">Load my models</button><button class="kh-button kh-secondary" id="dc-clear">Clear key</button></div><div id="dc-message" class="dc-message" role="status" aria-live="polite">Enter the NOVARIS key you were issued, then load your available models.</div>
+</section>
+<section class="console-panel"><div class="console-panel-head"><div><p class="eyebrow">02 / PLAYGROUND</p><h3>Test an AI request</h3><p>Send a non-streaming chat completion through the NOVARIS gateway.</p></div></div>
+<label class="dc-label" for="dc-model">Available model</label><select id="dc-model" disabled><option value="">Load models first</option></select>
+<label class="dc-label" for="dc-prompt">Your prompt</label><textarea id="dc-prompt" rows="4" placeholder="Write a message to the selected model…">Explain what an API is in two sentences.</textarea>
+<button type="button" class="kh-button kh-primary" id="dc-send" disabled>Send test request</button>
+<div class="dc-response-head"><b>MODEL RESPONSE</b><span id="dc-response-meta">No request yet</span></div><pre class="dc-response" id="dc-response" aria-live="polite">Your model response will appear here.</pre>
+</section>
+</div>
+<aside class="console-side">
+<section class="console-panel"><p class="eyebrow">03 / QUICK START</p><h3>Use your key in an app</h3><p class="dc-note">Keep customer keys on a trusted backend. Do not embed them in public browser JavaScript or mobile app bundles.</p><div class="dc-tabs"><button class="selected" data-dc-lang="javascript">JavaScript</button><button data-dc-lang="python">Python</button></div><pre class="dc-code" id="dc-code"></pre><button class="kh-button kh-secondary" id="dc-copy-code">Copy example</button></section>
+<section class="console-panel"><p class="eyebrow">GATEWAY ENDPOINTS</p><h3>Compatible API routes</h3><div class="dc-endpoint"><b>GET</b><code>/v1/models</code><small>Lists models available to your key.</small></div><div class="dc-endpoint"><b>POST</b><code>/v1/chat/completions</code><small>Sends a chat completion request. Streaming is not enabled in this release.</small></div><p class="dc-note">Usage dashboard, request history and billing details are not available yet; this console does not invent those figures.</p></section>
+</aside></div></section>
+\n<section class="featured-section" id="featured-section"><div class="section-heading"><div><p class="eyebrow">EDITOR'S SELECTION</p><h2>Start with the essentials</h2></div><button class="text-button" data-view="discover">View all resources ↗</button></div>
 <div class="featured-grid">
 <article class="feature-card feature-main"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop&q=85" alt="Server infrastructure racks"><div class="feature-shade"></div><div class="feature-content"><span class="tag tag-light">API DIRECTORY</span><h3>Infrastructure for<br>your next big idea.</h3><p>Explore reliable API providers, model endpoints and developer services.</p><button class="light-button" data-view="apis">Explore APIs <span>↗</span></button></div></article>
 <article class="feature-card feature-side"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=900&auto=format&fit=crop&q=85" alt="Graphic design workspace"><div class="feature-shade"></div><div class="feature-content"><span class="tag tag-light">DESIGN RESOURCES</span><h3>Good design<br>starts here.</h3><p>Fonts, icon systems and creative assets.</p><button class="light-button" data-view="design">Browse design <span>↗</span></button></div></article>
@@ -98,6 +118,7 @@
 <script src="./model-directory.js?v=forge-20261216-3" defer></script>
 <script src="./api-config.js?v=forge-20261216-3" defer></script>
 <script src="./key-hub.js?v=forge-20261218-1" defer></script>
+<script src="./developer-console.js?v=forge-20261218-1" defer></script>
   <script src="./app.js?v=forge-20261218-2" defer></script>
 <script src="./forge-depth.js?v=forge-20261216-3" defer></script>
 <script src="./theme.js?v=forge-20261216-1" defer></script>
