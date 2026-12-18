@@ -82,7 +82,7 @@ function renderModelDepartment(){
    const models=p.models.map(m=>{
      const locked=rank[m[2]]>rank[modelPlan];
      const band=m[1].toLowerCase();
-     return '<div class="model-row '+(locked?"is-locked":"")+'"><div class="model-row-main"><b>'+safe(m[0])+'</b><span class="model-band band-'+band+'">'+safe(m[1])+'</span></div><div class="model-row-access">'+(locked?'<span class="model-lock">🔒 '+label[m[2]]+'</span>':'<span class="model-available">AVAILABLE</span>')+'</div></div>';
+     return '<div class="model-row '+(locked?"is-locked":"")+'"><div class="model-row-main"><b>'+safe(m[0])+'</b><span class="model-band band-'+band+'">'+safe(m[1])+'</span></div><div class="model-row-access">'+(locked?'<span class="model-lock">🔒 '+label[m[2]]+'</span>':'<span class="model-available">AVAILABLE</span>')+'</div><button type="button" class="model-copy" data-copy-model="'+safe(m[0])+'" aria-label="Copy model ID '+safe(m[0])+'">Copy ID</button></div>';
    }).join("");
    return '<article class="model-provider-card"><div class="model-provider-top"><div><span class="model-provider-mark">'+safe(p.name.slice(0,2).toUpperCase())+'</span><div><h3>'+safe(p.name)+'</h3><small>'+(p.access==="permanent-free"?"PERMANENT FREE TIER":"RENEWABLE FREE CREDITS")+'</small></div></div><strong>'+p.modelsListed+' <small>LISTED</small></strong></div><div class="model-list-label">FEATURED MODELS · '+(p.online||0)+' REPORTED ONLINE</div>'+(models||'<div class="model-row"><div class="model-row-main"><b>No online sample listed</b><span class="model-band band-efficient">CHECK PROVIDER</span></div></div>')+'<a class="model-key-link" href="'+safe(p.key)+'" target="_blank" rel="noopener noreferrer">Get provider key / access ↗</a></article>';
  }).join("");
@@ -131,6 +131,7 @@ grid.addEventListener("keydown",e=>{
  if(card&&e.target===card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openDetail(card.dataset.resourceCard)}
 });
 $("#model-plan-switch").querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{modelPlan=b.dataset.plan;renderModelDepartment()}));
+$("#model-provider-grid").addEventListener("click",async e=>{const button=e.target.closest("[data-copy-model]");if(!button)return;const id=button.dataset.copyModel;try{await navigator.clipboard.writeText(id);notify("Model ID copied")}catch(error){notify("Clipboard access unavailable")} });
 $("#model-department").querySelectorAll("[data-model-filter]").forEach(b=>b.addEventListener("click",()=>{modelFilter=b.dataset.modelFilter;renderModelDepartment()}));
 $$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;$$(".filter-pill").forEach(x=>x.classList.toggle("selected",x===b));render()}));
 search.addEventListener("input",()=>{const clear=$("#search-clear");clear.style.display=search.value?"block":"none";render()});
