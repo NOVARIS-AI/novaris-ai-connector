@@ -547,3 +547,11 @@ button:active{transform:translateY(1px) scale(.985)}
 @media(max-width:640px){.collection-card{gap:11px;padding:15px}.collection-card-icon{width:40px;height:40px;flex-basis:40px}.collection-card-count{display:none}.collection-card-copy small{font-size:11px}}
 
 .resource-grid.collections-view{grid-template-columns:1fr;max-width:900px;gap:10px}.more{border:0;background:transparent;padding:4px 6px;font:inherit;cursor:pointer;border-radius:5px}.more:hover,.more:focus-visible{background:rgba(37,99,235,.12);color:#2563eb;outline:none}
+
+/* Copyable model identifiers */
+.model-row{gap:10px}
+.model-copy{flex:0 0 auto;border:1px solid var(--line,#dbe3ef);border-radius:8px;padding:6px 9px;background:rgba(255,255,255,.62);color:var(--ink,#17243a);font:600 11px/1.2 "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.model-copy:hover{background:#eaf1ff;border-color:#2563eb;transform:translateY(-1px)}
+:root[data-theme="dark"] .model-copy{background:#17243a;color:#e8eef8;border-color:#33445d}
+:root[data-theme="dark"] .model-copy:hover{background:#20385d;border-color:#6d9cff}
+@media(max-width:520px){.model-row{flex-wrap:wrap}.model-row-main{min-width:0;flex:1 1 65%}.model-row-access{margin-left:auto}.model-copy{margin-left:auto}}
