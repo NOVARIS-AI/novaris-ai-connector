@@ -116,7 +116,7 @@ $("#copy-snippet").addEventListener("click",async()=>{const copied=await copyTex
 $("#detail-save").addEventListener("click",()=>{toggleSave(id);openDetail(id)});
 }
 function closeDetail(){detail.classList.remove("open");backdrop.classList.remove("open");detail.setAttribute("aria-hidden","true")}
-$("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+$$("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
 grid.addEventListener("click",e=>{
  const saveButton=e.target.closest("[data-save]");
  if(saveButton){e.stopPropagation();toggleSave(saveButton.dataset.save);return}
@@ -146,7 +146,7 @@ document.addEventListener("click",e=>{if(!(e.target instanceof Element))return;c
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sidebar").classList.remove("open");closeDetail()}});
 $("#help-button").addEventListener("click",()=>$("#about-modal").hidden=false);
 $("#profile-more")?.addEventListener("click",()=>$("#about-modal").hidden=false);
-$("[data-about-close]").forEach(b=>b.addEventListener("click",()=>$("#about-modal").hidden=true));
+$$("[data-about-close]").forEach(b=>b.addEventListener("click",()=>$("#about-modal").hidden=true));
 try {
   render();
 } catch (error) {
