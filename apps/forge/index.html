@@ -77,6 +77,7 @@
 </section>
 <section class="developer-console" id="developer-console" hidden>
 <div class="console-head"><div><p class="eyebrow">NOVARIS API WORKSPACE</p><h2>Developer console</h2><p>Connect your NOVARIS customer key, discover the models your plan can use, and send a test request.</p></div><span class="console-status" id="dc-status">Backend not connected</span></div>
+<section class="console-panel dc-gateway-setup"><div class="console-panel-head"><div><p class="eyebrow">00 / BACKEND CONNECTION</p><h3>Connect the NOVARIS gateway</h3><p>Enter the public HTTPS URL of the deployed Cloudflare Worker. This address is not a secret.</p></div></div><label class="dc-label" for="dc-gateway-url">Cloudflare Worker URL</label><input id="dc-gateway-url" class="dc-gateway-input" type="url" inputmode="url" placeholder="https://novaris-forge-api.your-subdomain.workers.dev" autocomplete="url"><div class="dc-actions"><button type="button" class="kh-button kh-primary" id="dc-save-gateway">Test &amp; save gateway</button><button type="button" class="kh-button kh-secondary" id="dc-clear-gateway">Clear URL</button></div><p class="dc-note">The test calls <code>/health</code> only. It does not send API keys or provider credentials. The URL is saved locally on this device; provider secrets remain server-side.</p></section>
 <div class="console-grid">
 <div class="console-main">
 <section class="console-panel"><div class="console-panel-head"><div><p class="eyebrow">01 / AUTHENTICATION</p><h3>Connect your API key</h3></div></div>
@@ -116,10 +117,10 @@
 <script src="./resources-extra.js?v=forge-20261216-3" defer></script>
 <script type="module" src="./forge-scene.js?v=forge-20261216-3"></script>
 <script src="./model-directory.js?v=forge-20261216-3" defer></script>
-<script src="./api-config.js?v=forge-20261216-3" defer></script>
+<script src="./api-config.js?v=forge-20261218-1" defer></script>
 <script src="./key-hub.js?v=forge-20261218-1" defer></script>
-<script src="./developer-console.js?v=forge-20261218-2" defer></script>
-  <script src="./app.js?v=forge-20261218-4" defer></script>
+<script src="./developer-console.js?v=forge-20261218-4" defer></script>
+  <script src="./app.js?v=forge-20261218-5" defer></script>
 <script src="./forge-depth.js?v=forge-20261216-3" defer></script>
 <script src="./theme.js?v=forge-20261216-1" defer></script>
 <script src="./motion.js?v=forge-20261216-1" defer></script>
