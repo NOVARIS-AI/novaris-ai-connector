@@ -555,3 +555,12 @@ button:active{transform:translateY(1px) scale(.985)}
 :root[data-theme="dark"] .model-copy{background:#17243a;color:#e8eef8;border-color:#33445d}
 :root[data-theme="dark"] .model-copy:hover{background:#20385d;border-color:#6d9cff}
 @media(max-width:520px){.model-row{flex-wrap:wrap}.model-row-main{min-width:0;flex:1 1 65%}.model-row-access{margin-left:auto}.model-copy{margin-left:auto}}
+
+/* One-time customer key display and copy control */
+.kh-issued-key{display:flex;align-items:center;gap:10px;min-width:0;margin:12px 0;padding:10px;border:1px solid var(--line,#dbe3ef);border-radius:12px;background:rgba(37,99,235,.055)}
+.kh-issued-key code{display:block;min-width:0;flex:1;overflow-wrap:anywhere;color:var(--ink,#17243a);font-size:12px}
+.kh-copy-issued{flex:0 0 auto;border:0;border-radius:8px;padding:9px 12px;background:#2563eb;color:white;font:600 12px/1.2 inherit;cursor:pointer}
+.kh-copy-issued:hover{filter:brightness(1.08)}
+:root[data-theme="dark"] .kh-issued-key{background:rgba(74,132,255,.12);border-color:#33445d}
+:root[data-theme="dark"] .kh-issued-key code{color:#e8eef8}
+@media(max-width:520px){.kh-issued-key{align-items:stretch;flex-direction:column}.kh-copy-issued{width:100%}}
