@@ -47,3 +47,12 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   count INTEGER NOT NULL,
   window_started INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS access_tokens (
+  token_hash TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  client_id TEXT NOT NULL REFERENCES oidc_clients(client_id),
+  expires_at INTEGER NOT NULL,
+  scope TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS access_tokens_expiry_idx ON access_tokens(expires_at);
