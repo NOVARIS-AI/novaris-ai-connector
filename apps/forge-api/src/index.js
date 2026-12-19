@@ -21,6 +21,28 @@ async function digest(s){return b64(await crypto.subtle.digest("SHA-256",enc.enc
 async function vaultKey(env){if(!env.VAULT_ENCRYPTION_KEY)throw Error("Vault encryption key is not configured");const raw=unb64(env.VAULT_ENCRYPTION_KEY);if(raw.length!==32)throw Error("Vault encryption key must be a base64-encoded 32-byte value");return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"])}
 async function seal(env,plain){const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},await vaultKey(env),enc.encode(plain));return {cipher:b64(cipher),iv:b64(iv)}}
 async function openSecret(env,row){const raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(row.secret_iv)},await vaultKey(env),unb64(row.secret_cipher));return dec.decode(raw)}
+const b64url=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
+const fromB64url=value=>Uint8Array.from(atob(value.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-value.length%4)%4)),x=>x.charCodeAt(0));
+function flowCookie(request,name){const raw=request.headers.get("Cookie")||"";const item=raw.split(";").map(x=>x.trim()).find(x=>x.startsWith(name+"="));return item?decodeURIComponent(item.slice(name.length+1)):null}
+function redirect(location,headers={}){return new Response(null,{status:302,headers:{Location:location,...headers}})}
+async function verifyNovarisIdToken(token,env,nonce){
+ const parts=String(token||"").split(".");if(parts.length!==3)throw Error("Invalid NOVARIS ID token");
+ const header=JSON.parse(dec.decode(fromB64url(parts[0]))),claims=JSON.parse(dec.decode(fromB64url(parts[1])));
+ if(header.alg!=="RS256"||!header.kid)throw Error("Unsupported NOVARIS ID signing algorithm");
+ const issuer=String(env.NOVARIS_ID_ISSUER||"").replace(/\/$/,"");
+ const response=await fetch(issuer+"/jwks.json",{headers:{Accept:"application/json"}});
+ if(!response.ok)throw Error("Could not load NOVARIS ID signing keys");
+ const jwks=await response.json(),jwk=(jwks.keys||[]).find(k=>k.kid===header.kid&&k.alg==="RS256");
+ if(!jwk)throw Error("NOVARIS ID signing key not found");
+ const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
+ const valid=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,fromB64url(parts[2]),enc.encode(parts[0]+"."+parts[1]));
+ if(!valid)throw Error("NOVARIS ID signature verification failed");
+ const aud=Array.isArray(claims.aud)?claims.aud:[claims.aud];
+ if(claims.iss!==issuer||!aud.includes(env.NOVARIS_ID_CLIENT_ID)||Number(claims.exp)<=Math.floor(Date.now()/1000)||claims.nonce!==nonce)throw Error("NOVARIS ID token claims did not validate");
+ const email=String(env.ADMIN_EMAIL||"").trim().toLowerCase();
+ if(!email||String(claims.email||"").toLowerCase()!==email||claims.role!=="admin")throw Error("This NOVARIS ID account is not authorised as the FORGE administrator");
+ return claims;
+}
 function cookie(request,name){const v=request.headers.get("Cookie")||"";const item=v.split(";").map(x=>x.trim()).find(x=>x.startsWith(name+"="));return item?decodeURIComponent(item.slice(name.length+1)):null}
 function originAllowed(request,env){const origin=request.headers.get("Origin");const allowed=(env.ALLOWED_ORIGINS||"").split(",").map(x=>x.trim()).filter(Boolean);return origin&&allowed.includes(origin)?origin:null}
 function providerConfig(provider,baseUrl){const p=String(provider||"").toLowerCase();const defaults={groq:"https://api.groq.com/openai/v1",openrouter:"https://openrouter.ai/api/v1",huggingface:"https://router.huggingface.co/v1",mistral:"https://api.mistral.ai/v1",deepseek:"https://api.deepseek.com/v1",together:"https://api.together.xyz/v1",fireworks:"https://api.fireworks.ai/inference/v1",gemini:"https://generativelanguage.googleapis.com/v1beta"};const key=Object.keys(defaults).find(k=>p.includes(k));if(p.includes("google")||p.includes("gemini"))return {kind:"gemini",base:baseUrl||defaults.gemini};if(!key&&!baseUrl)throw Error("Unsupported provider. Supply an OpenAI-compatible base URL.");return {kind:"openai",base:(baseUrl||defaults[key]).replace(/\/$/,"")}}
@@ -36,7 +58,33 @@ const base=cred.base_url.replace(/\/$/,"");const r=await fetch(base+"/chat/compl
 async function handle(request,env){const url=new URL(request.url),path=url.pathname;
 if(request.method==="OPTIONS"){const o=originAllowed(request,env);return new Response(null,{status:204,headers:o?corsHeaders(o):{}})}
 if(path==="/health"&&request.method==="GET"){await env.DB.prepare("SELECT 1 AS ok").first();return json({ok:true,service:"novaris-forge-api",database:"connected"})}
-if(path==="/api/admin/session"&&request.method==="POST"){const body=await request.json();const ipHash=await digest(request.headers.get("CF-Connecting-IP")||"unknown");const since=Date.now()-15*60*1000;const attempts=await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_login_attempts WHERE ip_hash=? AND attempted_at>?").bind(ipHash,since).first();if((attempts?.n||0)>=8)return json({message:"Too many sign-in attempts. Wait 15 minutes and try again."},429);if(!env.ADMIN_PASSWORD||body.password!==env.ADMIN_PASSWORD){await env.DB.prepare("INSERT INTO admin_login_attempts(ip_hash,attempted_at) VALUES(?,?)").bind(ipHash,Date.now()).run();return json({message:"Invalid administrator password"},401)}await env.DB.prepare("DELETE FROM admin_login_attempts WHERE ip_hash=?").bind(ipHash).run();const token=randomToken();await env.DB.prepare("INSERT INTO admin_sessions(token_hash,expires_at,created_at) VALUES(?,?,?)").bind(await digest(token),Date.now()+8*60*60*1000,Date.now()).run();return json({authenticated:true},200,{"Set-Cookie":"novaris_admin="+token+"; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=28800"})}
+if(path==="/api/admin/oidc/start"&&request.method==="GET"){
+ const issuer=String(env.NOVARIS_ID_ISSUER||"").replace(/\/$/,""),clientId=env.NOVARIS_ID_CLIENT_ID,redirectUri=env.NOVARIS_ID_REDIRECT_URI,appUrl=env.FORGE_APP_URL;
+ if(!issuer||!clientId||!redirectUri||!appUrl)return json({message:"NOVARIS ID is not configured on the gateway yet."},503);
+ const state=randomToken(32),verifier=randomToken(32),nonce=randomToken(24),browser=randomToken(32),challenge=b64url(await crypto.subtle.digest("SHA-256",enc.encode(verifier)));
+ await env.DB.prepare("INSERT INTO admin_oidc_transactions(state_hash,verifier,nonce,browser_hash,expires_at) VALUES(?,?,?,?,?)").bind(await digest(state),verifier,nonce,await digest(browser),Date.now()+10*60*1000).run();
+ const auth=new URL(issuer+"/authorize");for(const [k,v] of Object.entries({response_type:"code",client_id:clientId,redirect_uri:redirectUri,scope:"openid profile email",state,nonce,code_challenge:challenge,code_challenge_method:"S256"}))auth.searchParams.set(k,v);
+ return redirect(auth.toString(),{"Set-Cookie":"forge_oidc_flow="+browser+"; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600","Cache-Control":"no-store"});
+}
+if(path==="/api/admin/oidc/callback"&&request.method==="GET"){
+ const issuer=String(env.NOVARIS_ID_ISSUER||"").replace(/\/$/,""),clientId=env.NOVARIS_ID_CLIENT_ID,redirectUri=env.NOVARIS_ID_REDIRECT_URI,appUrl=env.FORGE_APP_URL;
+ const fail=reason=>redirect(appUrl+"/?forge_auth=error&reason="+encodeURIComponent(reason),{"Set-Cookie":"forge_oidc_flow=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"});
+ const state=url.searchParams.get("state"),code=url.searchParams.get("code"),browser=flowCookie(request,"forge_oidc_flow");
+ if(!state||!code||!browser)return fail("The sign-in session expired. Please try again.");
+ const tx=await env.DB.prepare("SELECT * FROM admin_oidc_transactions WHERE state_hash=? AND expires_at>?").bind(await digest(state),Date.now()).first();
+ if(!tx||tx.browser_hash!==await digest(browser))return fail("The sign-in request could not be verified.");
+ await env.DB.prepare("DELETE FROM admin_oidc_transactions WHERE state_hash=?").bind(await digest(state)).run();
+ try{
+  const form=new URLSearchParams({grant_type:"authorization_code",code,client_id:clientId,redirect_uri:redirectUri,code_verifier:tx.verifier});
+  const tokenRes=await fetch(issuer+"/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded","Accept":"application/json"},body:form.toString()});
+  const tokens=await tokenRes.json();if(!tokenRes.ok||!tokens.id_token)throw Error("NOVARIS ID could not complete the sign-in exchange.");
+  await verifyNovarisIdToken(tokens.id_token,env,tx.nonce);
+  const session=randomToken(),expires=Date.now()+8*60*60*1000;
+  await env.DB.prepare("INSERT INTO admin_sessions(token_hash,expires_at,created_at) VALUES(?,?,?)").bind(await digest(session),expires,Date.now()).run();
+  return redirect(appUrl+"/?forge_auth=success#keyhub-section",{"Set-Cookie":"novaris_admin="+session+"; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=28800","Cache-Control":"no-store"});
+ }catch(error){return fail(String(error.message||"Sign-in failed").slice(0,180))}
+}
+if(path==="/api/admin/session"&&request.method==="POST")return json({message:"Password login is disabled. Continue with NOVARIS ID."},410);
 if(path==="/api/admin/session"&&request.method==="DELETE"){const token=cookie(request,"novaris_admin");if(token)await env.DB.prepare("DELETE FROM admin_sessions WHERE token_hash=?").bind(await digest(token)).run();return json({ok:true},200,{"Set-Cookie":"novaris_admin=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0"})}
 const isAdmin=await admin(request,env);
 if(path==="/api/forge/key-hub/status"&&request.method==="GET")return json(await status(env,isAdmin));
