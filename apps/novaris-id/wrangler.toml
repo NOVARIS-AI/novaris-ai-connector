@@ -5,7 +5,7 @@ compatibility_date = "2026-12-15"
 [[d1_databases]]
 binding = "DB"
 database_name = "novaris-id"
-database_id = "REPLACE_WITH_NOVARIS_ID_D1_DATABASE_ID"
+database_id = "a50af8a6-6454-4b45-98d1-812f79b21b65"
 
 [vars]
 APP_NAME = "NOVARIS ID"
