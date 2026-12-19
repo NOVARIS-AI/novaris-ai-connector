@@ -9,7 +9,5 @@ database_id = "a50af8a6-6454-4b45-98d1-812f79b21b65"
 
 [vars]
 APP_NAME = "NOVARIS ID"
-ADMIN_EMAIL = "alwerioghenepeace563@gmail.com"
-ADMIN_BOOTSTRAP_EXPIRES = "1798267968"
 SESSION_TTL_SECONDS = "604800"
 OIDC_CLIENTS = '[{"client_id":"novaris-forge","name":"NOVARIS FORGE","redirect_uris":["https://novaris-forge-api.schoolershubit5.workers.dev/api/admin/oidc/callback"],"public_client":true}]'
