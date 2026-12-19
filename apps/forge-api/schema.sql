@@ -26,3 +26,12 @@ CREATE TABLE IF NOT EXISTS admin_login_attempts (
  ip_hash TEXT NOT NULL, attempted_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_admin_login_attempts_ip_time ON admin_login_attempts(ip_hash,attempted_at);
+
+CREATE TABLE IF NOT EXISTS admin_oidc_transactions (
+  state_hash TEXT PRIMARY KEY,
+  verifier TEXT NOT NULL,
+  nonce TEXT NOT NULL,
+  browser_hash TEXT NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS admin_oidc_transactions_expiry_idx ON admin_oidc_transactions(expires_at);
