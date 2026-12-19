@@ -8,5 +8,10 @@ database_name = "novaris-forge"
 database_id = "f8d3db15-a8cf-4a14-9efd-5380ce11d352"
 
 [vars]
+NOVARIS_ID_ISSUER = "https://novaris-id.schoolershubit5.workers.dev"
+NOVARIS_ID_CLIENT_ID = "novaris-forge"
+NOVARIS_ID_REDIRECT_URI = "https://novaris-forge-api.schoolershubit5.workers.dev/api/admin/oidc/callback"
+ADMIN_EMAIL = "alwerioghenepeace563@gmail.com"
+FORGE_APP_URL = "https://novaris-ai-connector-1.onrender.com"
 ALLOWED_ORIGINS = "https://novaris-ai-connector.onrender.com,https://novaris-ai-connector-1.onrender.com"
 DEBUG_ERRORS = "false"
