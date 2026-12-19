@@ -96,7 +96,7 @@ async function route(request, env) {
     return renderPage("One account. Every NOVARIS product.", body);
   }
   if (path === "/register" && method === "GET") {
-    const body = '<p>One account across the NOVARIS ecosystem.</p><form method="post" action="/register"><label>Name</label><input name="name" maxlength="80" required><label>Email</label><input name="email" type="email" maxlength="254" required><label>Password (12+ characters)</label><input name="password" type="password" minlength="12" required><label>Administrator setup code (only if provided)</label><input name="admin_code" type="password"><button>Create account</button></form><p class="muted">Private beta: email verification and password recovery are not enabled yet.</p><p><a href="/login">Already registered? Sign in</a></p>';
+    const body = '<p>One account across the NOVARIS ecosystem.</p><form method="post" action="/register"><label>Name</label><input name="name" maxlength="80" required><label>Email</label><input name="email" type="email" maxlength="254" required><label>Password (12+ characters)</label><input name="password" type="password" minlength="12" required><button>Create account</button></form><p class="muted">Private beta: email verification and password recovery are not enabled yet.</p><p><a href="/login">Already registered? Sign in</a></p>';
     return renderPage("Create your account", body);
   }
   if (path === "/register" && method === "POST") {
@@ -105,11 +105,9 @@ async function route(request, env) {
     const name = String(form.get("name") || "").trim();
     const email = String(form.get("email") || "").trim().toLowerCase();
     const password = String(form.get("password") || "");
-    const adminEmail = String(env.ADMIN_EMAIL || "").toLowerCase();
-    const isAdmin = !!adminEmail && email === adminEmail && !!env.ADMIN_BOOTSTRAP_CODE && Number(env.ADMIN_BOOTSTRAP_EXPIRES || 0) > now() && String(form.get("admin_code") || "") === env.ADMIN_BOOTSTRAP_CODE;
     if (!name || name.length > 80 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 12 || password.length > 256) return json({ error: "Check your details. Password must be at least 12 characters." }, 400);
     try {
-      await env.DB.prepare("INSERT INTO users(id,email,display_name,password_hash,role) VALUES(?,?,?,?,?)").bind(random(18), email, name, await passwordHash(password), isAdmin ? "admin" : "user").run();
+      await env.DB.prepare("INSERT INTO users(id,email,display_name,password_hash,role) VALUES(?,?,?,?,?)").bind(random(18), email, name, await passwordHash(password), "user").run();
     } catch { return json({ error: "That email may already be registered." }, 409); }
     return Response.redirect(base + "/login?created=1", 303);
   }
