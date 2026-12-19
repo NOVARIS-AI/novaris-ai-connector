@@ -1,0 +1,12 @@
+name = "novaris-id"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "novaris-id"
+database_id = "REPLACE_WITH_NOVARIS_ID_D1_DATABASE_ID"
+
+[vars]
+APP_NAME = "NOVARIS ID"
+SESSION_TTL_SECONDS = "604800"
