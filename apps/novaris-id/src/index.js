@@ -173,7 +173,7 @@ async function route(request, env) {
     await env.DB.prepare("UPDATE authorization_codes SET used_at=? WHERE code_hash=? AND used_at IS NULL").bind(now(), await sha(code)).run();
     const user = await env.DB.prepare("SELECT id,email,display_name,email_verified FROM users WHERE id=?").bind(row.user_id).first();
     const issued = now();
-    const claims = { iss: base, sub: user.id, aud: clientId, iat: issued, exp: issued + 3600, nonce: row.nonce };
+    const claims = { iss: base, sub: user.id, aud: clientId, iat: issued, exp: issued + 3600, nonce: row.nonce, role: user.role };
     if (row.scope.split(" ").includes("email")) { claims.email = user.email; claims.email_verified = !!user.email_verified; }
     if (row.scope.split(" ").includes("profile")) claims.name = user.display_name;
     const idToken = await makeIdToken(claims, env);
