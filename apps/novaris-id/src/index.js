@@ -109,11 +109,22 @@ async function route(request, env) {
     // Check duplicates explicitly. Do not disguise schema, binding, or database failures as duplicate emails.
     const existing = await env.DB.prepare("SELECT id FROM users WHERE email=? COLLATE NOCASE").bind(email).first();
     if (existing) return json({ error: "That email may already be registered." }, 409);
+    let userId;
+    let passwordDigest;
     try {
-      await env.DB.prepare("INSERT INTO users(id,email,display_name,password_hash,role) VALUES(?,?,?,?,?)").bind(random(18), email, name, await passwordHash(password), "user").run();
+      userId = random(18);
+      passwordDigest = await passwordHash(password);
     } catch (error) {
-      console.error("NOVARIS ID registration insert failed", error?.message || error);
-      return json({ error: "We couldn't create your account right now. Please try again later." }, 500);
+      console.error("NOVARIS ID registration credential preparation failed", error?.message || error);
+      return json({ error: "Account setup is temporarily unavailable.", code: "CREDENTIAL_PREPARATION_FAILED" }, 500);
+    }
+    try {
+      await env.DB.prepare("INSERT INTO users(id,email,display_name,password_hash,role) VALUES(?,?,?,?,?)").bind(userId, email, name, passwordDigest, "user").run();
+    } catch (error) {
+      const message = String(error?.message || error || "");
+      const code = /unique|constraint/i.test(message) ? "DATABASE_CONSTRAINT" : /no such table|no column|syntax/i.test(message) ? "DATABASE_SCHEMA" : /binding|parameter/i.test(message) ? "DATABASE_BINDING" : "DATABASE_WRITE_FAILED";
+      console.error("NOVARIS ID registration database write failed", code, message);
+      return json({ error: "We couldn't create your account right now. Please try again later.", code }, 500);
     }
     return Response.redirect(base + "/login?created=1", 303);
   }
