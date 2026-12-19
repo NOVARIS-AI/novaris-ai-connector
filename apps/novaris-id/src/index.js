@@ -106,9 +106,15 @@ async function route(request, env) {
     const email = String(form.get("email") || "").trim().toLowerCase();
     const password = String(form.get("password") || "");
     if (!name || name.length > 80 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 12 || password.length > 256) return json({ error: "Check your details. Password must be at least 12 characters." }, 400);
+    // Check duplicates explicitly. Do not disguise schema, binding, or database failures as duplicate emails.
+    const existing = await env.DB.prepare("SELECT id FROM users WHERE email=? COLLATE NOCASE").bind(email).first();
+    if (existing) return json({ error: "That email may already be registered." }, 409);
     try {
       await env.DB.prepare("INSERT INTO users(id,email,display_name,password_hash,role) VALUES(?,?,?,?,?)").bind(random(18), email, name, await passwordHash(password), "user").run();
-    } catch { return json({ error: "That email may already be registered." }, 409); }
+    } catch (error) {
+      console.error("NOVARIS ID registration insert failed", error?.message || error);
+      return json({ error: "We couldn't create your account right now. Please try again later." }, 500);
+    }
     return Response.redirect(base + "/login?created=1", 303);
   }
   if (path === "/login" && method === "GET") {
