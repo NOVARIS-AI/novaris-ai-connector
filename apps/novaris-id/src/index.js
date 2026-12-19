@@ -106,7 +106,7 @@ async function route(request, env) {
     const email = String(form.get("email") || "").trim().toLowerCase();
     const password = String(form.get("password") || "");
     const adminEmail = String(env.ADMIN_EMAIL || "").toLowerCase();
-    const isAdmin = !!adminEmail && email === adminEmail && !!env.ADMIN_BOOTSTRAP_CODE && String(form.get("admin_code") || "") === env.ADMIN_BOOTSTRAP_CODE;
+    const isAdmin = !!adminEmail && email === adminEmail && !!env.ADMIN_BOOTSTRAP_CODE && Number(env.ADMIN_BOOTSTRAP_EXPIRES || 0) > now() && String(form.get("admin_code") || "") === env.ADMIN_BOOTSTRAP_CODE;
     if (!name || name.length > 80 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 12 || password.length > 256) return json({ error: "Check your details. Password must be at least 12 characters." }, 400);
     try {
       await env.DB.prepare("INSERT INTO users(id,email,display_name,password_hash,role) VALUES(?,?,?,?,?)").bind(random(18), email, name, await passwordHash(password), isAdmin ? "admin" : "user").run();
